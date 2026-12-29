@@ -138,7 +138,7 @@ export async function getPortfolio(userId: number): Promise<Portfolio> {
     skills: active(skills).map((row) => ({
       id: row.id,
       title: row.name,
-      sub: row.group,
+      group: row.group,
       note: [
         row.level && skillLevels[row.level - 1],
         row.years > 0 && `${row.years} ${row.years === 1 ? "year" : "years"}`,

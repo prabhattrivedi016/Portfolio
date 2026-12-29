@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { Art } from "@/components/portfolio/classic-art";
 import { Copyright } from "@/components/portfolio/copyright";
 import { IntroContacts } from "@/components/portfolio/intro-contacts";
+import { ItemList } from "@/components/portfolio/item-list";
 import { UserPhoto } from "@/components/ui/user-photo";
 import { designs, type ClassicDesignId } from "@/config/portfolio";
 import type { Portfolio, PortfolioItem } from "@/types/portfolio";
@@ -52,6 +53,7 @@ export function ClassicPage({ data, design }: { data: Portfolio; design: Classic
         "/portfolio/classic/base.css",
         "/portfolio/copyright.css",
         "/portfolio/objective.css",
+        "/portfolio/skills.css",
         `/portfolio/classic/${design}.css`,
       ].map((href) => (
         <link key={href} rel="stylesheet" href={href} precedence="default" />
@@ -86,11 +88,12 @@ export function ClassicPage({ data, design }: { data: Portfolio; design: Classic
         {data.sections.map(({ key, label, items }, index) => (
           <section key={key} id={key} className={`sec ${key}`} style={position(index)}>
             <h2>{label}</h2>
-            <ol className="items">
-              {items.map((item, itemIndex) => (
+            <ItemList
+              items={items}
+              render={(item, itemIndex) => (
                 <Item key={item.id} item={item} index={itemIndex} />
-              ))}
-            </ol>
+              )}
+            />
           </section>
         ))}
       </main>

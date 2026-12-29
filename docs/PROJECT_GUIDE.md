@@ -245,6 +245,7 @@ All times are in UTC. India is 5 hours 30 minutes ahead.
 | [usp_GetPickList](../database/procedures/usp_GetPickList.sql) | Returns the choices of one list |
 | [usp_GetSkill](../database/procedures/usp_GetSkill.sql) | Returns one skill, or all of them |
 | [usp_SaveSkill](../database/procedures/usp_SaveSkill.sql) | Saves a skill: `@SkillId = 0` creates, above 0 updates |
+| [usp_SaveSkillSequence](../database/procedures/usp_SaveSkillSequence.sql) | Saves the order of all skills after drag and drop |
 | [usp_GetContact](../database/procedures/usp_GetContact.sql) | Returns one contact, or all of them |
 | [usp_SaveContact](../database/procedures/usp_SaveContact.sql) | Saves a contact: `@ContactId = 0` creates, above 0 updates |
 | [usp_GetEducation](../database/procedures/usp_GetEducation.sql) | Returns one education row, or all of them |
@@ -264,7 +265,7 @@ All times are in UTC. India is 5 hours 30 minutes ahead.
 | [usp_SaveNavigation](../database/procedures/usp_SaveNavigation.sql) | Saves a sub-menu: `@NavigationId = 0` creates, above 0 updates |
 | [usp_SaveNavigationSequence](../database/procedures/usp_SaveNavigationSequence.sql) | Saves the order of all sub-menus after drag and drop |
 
-`NavigationMaster`, `SkillMaster`, `ContactMaster`, `EducationMaster`, `ExperienceMaster`, `WorkMaster`, `ObjectiveMaster` and `BasicDetailsMaster` have a `sequence` column: the position on the page, from 1. Saving a row at position 3 moves it there, and the save procedure numbers the other rows again, so there are no gaps or repeats. The sidebar uses the sequence of `NavigationMaster`.
+`NavigationMaster`, `SkillMaster`, `ContactMaster`, `EducationMaster`, `ExperienceMaster`, `WorkMaster`, `ObjectiveMaster` and `BasicDetailsMaster` have a `sequence` column: the position on the page, from 1. Saving a row at position 3 moves it there, and the save procedure numbers the other rows again, so there are no gaps or repeats. The sidebar uses the sequence of `NavigationMaster`. Skills are listed group by group: the group with the lowest skill sequence comes first.
 
 The same tables have a `userId` column: each row belongs to one user, who is the only one able to see or change it. The server takes the `userId` from the access token, never from the request body. Names, links and sequences are counted per user, so two users can both have a skill called React. `PickListMaster` is shared by everyone.
 
@@ -311,6 +312,7 @@ The home page, `/`, is the portfolio. It needs no login.
 - **Designs:** the Portfolio Design page, `/loginPortfolioDesign`, shows 40 designs: 20 animated and 20 classic. The chosen one is saved in the database and used on the home page. Until one is chosen, the home page uses `defaultDesign` in `config/portfolio.ts`.
 - **First section:** shows the contacts and the address. Contacts with a web address are buttons.
 - **Copyright section:** the last section of every design, with the initials, name, designation and current year. The shared layout is in `public/portfolio/copyright.css`; each design sets its colors, corners and movement with `--cp-` variables at the end of its own CSS file.
+- **Technical Skills section:** each group name with its skills below it, in the order set with **Change Sequence**. The shared layout is in `public/portfolio/skills.css`.
 - **Objective section:** three card colors that repeat. The shared layout is in `public/portfolio/objective.css`; each design sets the background with `--o-bg`, its heading with `--o-ink` and the cards with `--o1` to `--o3` and `--t1` to `--t3` (text) at the end of its own CSS file.
 - **Photo:** added on the Basic Details page. The browser cuts it to a 480 x 480 JPEG before saving. The portfolio loads it from `/api/photo`. Without a photo, a dummy icon is shown.
 - **Hide a design:** set `isActive` to 0 in `PortfolioDesignMaster`.
@@ -344,6 +346,7 @@ The folder path becomes the URL. Folders in brackets, such as `(auth)`, only gro
 | [api/logout/route.ts](../src/app/api/logout/route.ts) | `POST /api/logout` |
 | [api/navigation/route.ts](../src/app/api/navigation/route.ts) | `POST /api/navigation` |
 | [api/skills/route.ts](../src/app/api/skills/route.ts) | `POST /api/skills` |
+| [api/skills/sequence/route.ts](../src/app/api/skills/sequence/route.ts) | `POST /api/skills/sequence` |
 | [api/contacts/route.ts](../src/app/api/contacts/route.ts) | `POST /api/contacts` |
 | [api/education/route.ts](../src/app/api/education/route.ts) | `POST /api/education` |
 | [api/experience/route.ts](../src/app/api/experience/route.ts) | `POST /api/experience` |
@@ -390,7 +393,7 @@ The folder path becomes the URL. Folders in brackets, such as `(auth)`, only gro
 | [sections/navigation-manager.tsx](../src/components/sections/navigation-manager.tsx) | Navigation Pane: list of sub-menus on the left, details or form on the right. Saves through `POST /api/navigation` |
 | [portfolio/](../src/components/portfolio) | Public portfolio: the animated and classic pages, first section contacts, artwork, motion and automatic refresh |
 | [sections/portfolio-design-manager.tsx](../src/components/sections/portfolio-design-manager.tsx) | Portfolio Design page: cards to preview and choose a design |
-| [ui/sequence-list.tsx](../src/components/ui/sequence-list.tsx) | Rows to drag, or move with arrow buttons, into a new order; used by **Change Sequence** on Navigation Pane |
+| [ui/sequence-list.tsx](../src/components/ui/sequence-list.tsx) | Rows to drag, or move with arrow buttons, into a new order; used by **Change Sequence** on Navigation Pane and Technical Skills |
 | [ui/photo-field.tsx](../src/components/ui/photo-field.tsx) | Add, change or remove a photo in a form |
 | [ui/user-photo.tsx](../src/components/ui/user-photo.tsx) | Square photo, or a dummy icon |
 | [skeletons/](../src/components/skeletons) | Shimmer placeholder for each page, shown while its data loads |
@@ -703,6 +706,10 @@ Saves the order of the menu. `ids` holds every `navigationId` of the user, in th
 ```json
 { "ids": [3, 1, 2] }
 ```
+
+### `POST /api/skills/sequence`
+
+Works the same way, for skills. `ids` holds every `skillId` of the user, group by group.
 
 ### `POST /api/portfolio-design`
 

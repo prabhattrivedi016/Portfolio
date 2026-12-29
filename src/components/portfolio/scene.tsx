@@ -15,8 +15,8 @@ function logos(data: Portfolio, count: number) {
   const skills = itemsOf(data, "skills");
   if (!skills.length) return [];
   return range(count).map((index) => {
-    const { title, sub } = skills[index % skills.length];
-    return { title, icon: <TopicIcon name={title} group={sub} /> };
+    const { title, group } = skills[index % skills.length];
+    return { title, icon: <TopicIcon name={title} group={group} /> };
   });
 }
 

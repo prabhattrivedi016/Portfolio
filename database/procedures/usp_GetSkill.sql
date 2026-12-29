@@ -12,5 +12,6 @@ BEGIN
     FROM dbo.SkillMaster s
     JOIN dbo.PickListMaster p ON p.pickListId = s.skillGroupId
     WHERE s.userId = @UserId AND (@SkillId = 0 OR s.skillId = @SkillId)
-    ORDER BY s.sequence;
+    -- Groups stay together, placed by their first skill
+    ORDER BY MIN(s.sequence) OVER (PARTITION BY s.skillGroupId), s.sequence;
 END;
