@@ -65,3 +65,22 @@ export async function saveSkill(values: SaveSkillValues, user: SessionUser) {
     items: rows.map(toSkill),
   };
 }
+
+/** Saves the order of all skills with dbo.usp_SaveSkillSequence. */
+export async function saveSkillSequence(ids: number[], userId: number) {
+  const db = await getDb();
+  const result = await db
+    .request()
+    .input("SkillIds", sql.NVarChar(sql.MAX), JSON.stringify(ids))
+    .input("UserId", sql.Int, userId)
+    .execute<[SaveStatus, SkillRow]>("dbo.usp_SaveSkillSequence");
+  const [[status], rows] = result.recordsets;
+  if (status.Success !== 1) {
+    return { success: false as const, message: status.Message };
+  }
+  return {
+    success: true as const,
+    message: status.Message,
+    items: rows.map(toSkill),
+  };
+}

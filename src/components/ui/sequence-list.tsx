@@ -13,6 +13,10 @@ interface SequenceListProps {
   /** Gets every id in the new order. Returns an error message, or undefined once saved */
   onSave: (ids: number[]) => Promise<string | undefined>;
   onCancel: () => void;
+  /** Gets every id after each move, for a parent that keeps the order itself */
+  onChange?: (ids: number[]) => void;
+  /** Set by that parent: whether there is something to save */
+  isChanged?: boolean;
 }
 
 function move<T>(list: T[], from: number, to: number) {
@@ -22,21 +26,30 @@ function move<T>(list: T[], from: number, to: number) {
 }
 
 /** Rows that can be dragged, or moved with the arrow buttons, into a new order. */
-export function SequenceList({ records, onSave, onCancel }: SequenceListProps) {
+export function SequenceList({
+  records,
+  onSave,
+  onCancel,
+  onChange,
+  isChanged: isChangedByParent,
+}: SequenceListProps) {
   const [rows, setRows] = useState(records);
   const [drag, setDrag] = useState<{ from: number; startY: number; offset: number }>();
   const [moved, setMoved] = useState("");
   const [error, setError] = useState<string>();
   const [isPending, startTransition] = useTransition();
 
-  const isChanged = rows.some((row, index) => row.id !== records[index].id);
+  const isChanged =
+    isChangedByParent ?? rows.some((row, index) => row.id !== records[index].id);
   const target =
     drag &&
     Math.min(rows.length - 1, Math.max(0, drag.from + Math.round(drag.offset / STEP)));
 
   function moveRow(from: number, to: number) {
     if (from === to) return;
-    setRows(move(rows, from, to));
+    const next = move(rows, from, to);
+    setRows(next);
+    onChange?.(next.map(({ id }) => id));
     setMoved(`${rows[from].title} moved to position ${to + 1}`);
   }
 

@@ -4,6 +4,7 @@ import { Cover } from "@/components/portfolio/cover";
 import { TopicIcon } from "@/components/portfolio/icons";
 import { Copyright } from "@/components/portfolio/copyright";
 import { IntroContacts } from "@/components/portfolio/intro-contacts";
+import { ItemList } from "@/components/portfolio/item-list";
 import { Scene } from "@/components/portfolio/scene";
 import { UserPhoto } from "@/components/ui/user-photo";
 import { designs, type AnimatedDesignId } from "@/config/portfolio";
@@ -40,7 +41,7 @@ function Item({ item, index, section }: { item: PortfolioItem; index: number; se
       {section === "work" && <Cover title={item.title} />}
       {(section === "skills" || section === "contacts") && (
         <span className="icon">
-          <TopicIcon name={item.title} group={item.sub} />
+          <TopicIcon name={item.title} group={item.group} />
         </span>
       )}
       <div className="body">
@@ -90,6 +91,7 @@ export function AnimatedPage({ data, design }: { data: Portfolio; design: Animat
         "/portfolio/animated/base.css",
         "/portfolio/copyright.css",
         "/portfolio/objective.css",
+        "/portfolio/skills.css",
         `/portfolio/animated/${design}.css`,
       ].map((href) => (
         <link key={href} rel="stylesheet" href={href} precedence="default" />
@@ -126,11 +128,12 @@ export function AnimatedPage({ data, design }: { data: Portfolio; design: Animat
         {data.sections.map(({ key, label, items }, index) => (
           <section key={key} id={key} className={`sec ${key}`} style={position(index)}>
             <h2>{label}</h2>
-            <ol className="items">
-              {items.map((item, itemIndex) => (
+            <ItemList
+              items={items}
+              render={(item, itemIndex) => (
                 <Item key={item.id} item={item} index={itemIndex} section={key} />
-              ))}
-            </ol>
+              )}
+            />
           </section>
         ))}
       </main>

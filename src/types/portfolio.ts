@@ -10,6 +10,8 @@ export interface PortfolioItem {
   title: string;
   /** Second line, for example the company */
   sub?: string;
+  /** Heading the item is listed under, for example the skill group */
+  group?: string;
   /** Period or place */
   when?: string;
   /** Short extra, for example the grade or level */
