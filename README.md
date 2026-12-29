@@ -1,6 +1,53 @@
+# Portfolio
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+**Full guide:** [docs/PROJECT_GUIDE.md](docs/PROJECT_GUIDE.md) explains how login, tokens and every file work.
+
+## Project Structure
+
+```
+database/
+└── procedures/          SQL source of the stored procedures
+public/                  Images and other static files
+src/
+├── app/                 Routes only: pages, layouts and API endpoints
+│   ├── (auth)/          Public auth pages (/login)
+│   ├── (dashboard)/     Pages that need a login (/loginDashboard)
+│   ├── api/             API endpoints (/api/login, /api/logout)
+│   ├── robots.ts        SEO: robots.txt
+│   └── sitemap.ts       SEO: sitemap.xml
+├── components/
+│   ├── forms/           Forms
+│   ├── layout/          Dashboard frame: sidebar, top bar, user menu
+│   ├── sections/        Page sections
+│   └── ui/              Reusable basics (Button, InputField)
+├── config/              Site settings and sidebar menu
+├── data/                Placeholder and static content
+├── hooks/               Custom React hooks
+├── lib/                 Shared setup: database, session, dates, fonts
+├── services/            Database calls and business logic
+├── types/               Shared TypeScript types
+├── validation/          Zod schemas
+└── instrumentation.ts   Runs when the server starts: database check, expired logins
+```
+
+Folders in brackets, such as `(auth)`, group routes and do not appear in the URL.
+
+### Where new code goes
+
+| Adding | Put it in |
+| --- | --- |
+| A page that needs a login | `src/app/(dashboard)/<name>/page.tsx`, and call `requireSession()` |
+| A sidebar link | `src/config/navigation.ts` |
+| An API endpoint | `src/app/api/<name>/route.ts`, and call `getSession()` |
+| A database query | `src/services/<name>-service.ts` |
+| A form's rules | `src/validation/<name>-schema.ts` |
+| A stored procedure | `database/procedures/<name>.sql`, then run it on the database |
+
 ## Getting Started
+
+Copy `.env.example` to `.env.local` and fill in the values.
 
 First, run the development server:
 
@@ -16,7 +63,7 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You can start editing the page by modifying `src/app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 

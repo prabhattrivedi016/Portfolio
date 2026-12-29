@@ -1,0 +1,20 @@
+.papercut {
+  --bg: #fff; --ink: #143642; --accent: #f26849; --on: #2b0c04; --extra: #f9c846; --card: #e3f4f1; --hero-bg: #9fdfe0; --display: "Baloo 2", sans-serif; --body: Mulish, sans-serif; --letters: rise; --reveal: up; --r: 26px; --nav: #143642; --nav-ink: #fff; --accent-text: #bd3b1e;
+  .hero { align-items: start; min-height: min(100vh, 940px); }
+  .rays { position: absolute; width: clamp(230px, 34vw, 480px) !important; right: 4%; top: 2%; fill: #f9c846; } .rays circle { fill: #ffe28a; }
+  .cloud { position: absolute; width: clamp(110px, 16vw, 230px) !important; top: calc(6% + var(--i) * 11%); fill: #fff; left: calc(40% + var(--i) * 15%); }
+  .balloon { position: absolute; width: clamp(66px, 9vw, 130px) !important; right: calc(30% - var(--i) * 20%); top: calc(18% + var(--i) * 16%); } .p1 { fill: #f26849; } .p2 { fill: #ffe28a; } .p3 { stroke: #143642; stroke-width: 2; } .p4 { fill: #8c4a2f; } .balloon:nth-of-type(odd) .p1 { fill: #7a4fc4; }
+  .hill { position: absolute; left: -3%; bottom: -8px; width: 106% !important; height: 58% !important; transform: translateX(calc(var(--mx) * var(--d) * -1px)); } .hill .edge { fill: #fff; opacity: 0.55; }
+  .h0 { --d: 6; fill: #5fc3b8; } .h1 { --d: 14; fill: #2f9e94; } .h2 { --d: 24; fill: #1d7370; } .h3 { --d: 38; fill: #144d52; }
+  .work .item { background: #fff; box-shadow: 0 3px 0 #cfe4e1, 0 14px 26px #14364226; } .work .cover { --cover: #2f9e94; } .work .item:nth-child(even) .cover { --cover: #f26849; } .work .item:nth-child(3n) .cover { --cover: #f9c846; } .work .item:hover { translate: 0 -8px; rotate: -1deg; }
+  .skills { background: #144d52; color: #fff; } .skills .item { background: #f9c846; color: #143642; --accent: #143642; } .skills .item:nth-child(3n + 2) { background: #f9a48f; } .skills .item:nth-child(3n) { background: #9fdfe0; }
+  @media (max-width: 679px) { .rays, .cloud { display: none; } .hero { padding-bottom: 330px; } .balloon { top: auto; bottom: calc(200px - var(--i) * 40px); } }
+  @media (prefers-reduced-motion: no-preference) { .rays { animation: spin 90s linear infinite; } .cloud { animation: drift 60s calc(var(--i) * -17s) linear infinite; } .balloon { animation: hover-air 8s calc(var(--i) * -3s) infinite ease-in-out; } }
+}
+@keyframes drift { from { left: 108%; } 85% { opacity: 1; } to { left: 46%; opacity: 0; } }
+@keyframes hover-air { 50% { transform: translate(-22px, -46px) rotate(5deg); } }
+/* Card behind the text, so it stays readable over the scenery */
+.papercut .intro { padding: clamp(16px, 2.6vw, 36px); background: #fffdf6; border-radius: 24px; box-shadow: 0 10px 0 #144d5240; }
+
+.papercut .copyright { --cp-move: cp-tilt; --cp-r: var(--r); --cp-shadow: 0 10px 0 #144d5240; }
+.papercut .objective { --o-bg: #bfe3ea; --o-ink: #111111; --o1: #f26849; --t1: #111111; --o2: #143642; --t2: #ffffff; --o3: #2f9e94; --t3: #111111;  }

@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  // One shared copy, so the pool opened at startup works in server actions.
+  serverExternalPackages: ["mssql"],
+  // Small package in .next/standalone, used to deploy on MonsterASP.
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

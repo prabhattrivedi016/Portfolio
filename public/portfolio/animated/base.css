@@ -1,0 +1,228 @@
+/*
+ * Shared structure of every design. A design file sets the colours and fonts below and
+ * draws its animated scene. Layout classes (h-, w-, s-, t-) are chosen in config/portfolio.ts.
+ */
+.pf {
+  --pad: max(clamp(18px, 5vw, 64px), calc((100% - 1240px) / 2));
+  --card: #fff; --line: color-mix(in srgb, var(--ink) 16%, transparent); --mute: color-mix(in srgb, var(--ink) 76%, var(--bg));
+  --on: #fff; --r: 20px; --hero-ink: var(--ink); --hero-bg: var(--bg);
+  /* Project previews: panel, main, soft and extra colour */
+  --c0: #fff; --c1: var(--accent); --c2: color-mix(in srgb, var(--accent) 14%, var(--c0)); --c3: var(--extra, var(--accent)); --cl: color-mix(in srgb, #223 26%, var(--c0));
+  --letters: rise; --reveal: up; --mx: 0; --my: 0;
+  flex: 1; width: 100%; min-height: 100vh; overflow-x: clip; background: var(--bg); color: var(--ink);
+  font: 400 17px/1.6 var(--body); overflow-wrap: break-word; color-scheme: light;
+}
+:where(.pf, .pf *) { box-sizing: border-box; min-width: 0; }
+:where(.pf *)::before, :where(.pf *)::after { box-sizing: border-box; }
+:where(.pf) :where(h1, h2, h3, p, ul, ol, li) { margin: 0; padding: 0; list-style: none; }
+:where(.pf) :where(i) { font-style: normal; }
+:where(.pf) :where(h1, h2, h3) { font-family: var(--display); font-weight: var(--bold, 800); text-wrap: balance; }
+:where(.pf) h1 { font-size: clamp(46px, 7.4vw, 100px); line-height: 1; letter-spacing: -0.02em; }
+:where(.pf) h2 { font-size: clamp(36px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -0.015em; margin-bottom: clamp(24px, 3.4vw, 48px); }
+:where(.pf) h3 { font-size: clamp(20px, 1.9vw, 25px); line-height: 1.2; }
+:where(.pf) a { color: inherit; text-decoration: none; }
+:where(.pf) a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+:where(.pf) svg { display: block; flex: none; }
+:where(.pf) .word { display: inline-block; white-space: pre; }
+:where(.pf) .letter { display: inline-block; }
+
+/* Hero */
+:where(.pf) .hero { position: relative; isolation: isolate; display: grid; align-items: center; gap: clamp(20px, 4vw, 64px); min-height: min(92vh, 880px); padding: clamp(36px, 6vw, 88px) var(--pad); background: var(--hero-bg); color: var(--hero-ink); overflow: clip; }
+/*
+ * Profile: square photo, as tall as the name (two lines) and role beside it.
+ * --name: size of the name, from the width of .intro    --name-max: its limit
+ */
+.pf .intro { container-type: inline-size; width: 100%; }
+.pf .me { --lh: 1.05; --role: clamp(17px, 2.1vw, 26px); display: flex; align-items: center; gap: clamp(14px, 1.8vw, 26px); --fs: clamp(18px, var(--name, 8.6cqi), var(--name-max, 60px)); font-size: var(--fs); text-align: left; }
+.pf .me h1 { max-width: var(--name-width, 9.6em); font-size: 1em; line-height: var(--lh); }
+.pf .me .role { margin-top: 8px; font-size: var(--role); line-height: 1.25; }
+.pf .photo { flex: none; display: grid; place-items: center; overflow: hidden; width: calc(2em * var(--lh) + 8px + 1.25 * var(--role)); aspect-ratio: 1; border: 3px solid currentColor; border-radius: 8px; background: color-mix(in srgb, currentColor 16%, transparent); }
+.pf .photo img { width: 100%; height: 100%; object-fit: cover; }
+.pf .photo svg { width: 58%; height: 58%; }
+:where(.pf) .role { font-size: clamp(20px, 2.3vw, 30px); font-weight: 600; margin-top: 18px; line-height: 1.25; }
+:where(.pf) .lead { max-width: 54ch; margin-top: 16px; }
+:where(.pf) .facts { display: flex; flex-wrap: wrap; gap: 2px 26px; margin-top: 18px; font-weight: 600; }
+@media (max-width: 679px) { :where(.pf) .facts { font-size: 15.5px; } }
+:where(.pf) .facts li { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; }
+:where(.pf) .facts li, :where(.pf) .facts a { overflow-wrap: anywhere; }
+:where(.pf) .facts svg { font-size: 20px; }
+:where(.pf) .facts a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pf.h-center .me { justify-content: center; }
+:where(.pf.h-center) .facts { justify-content: center; }
+:where(.pf) .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+:where(.pf) .cta a { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 20px; border-radius: var(--r); font-weight: 600; border: 2px solid color-mix(in srgb, currentColor 45%, transparent); transition: translate 0.25s, scale 0.25s, background 0.25s, color 0.25s, box-shadow 0.25s; }
+:where(.pf) .cta a:first-child { background: var(--accent); border-color: var(--accent); color: var(--on); }
+:where(.pf) .cta a:hover { translate: 0 -4px; }
+:where(.pf) .scene > svg, :where(.pf) .scene canvas { width: 100%; height: auto; }
+:where(.pf.h-full, .pf.h-center) .scene { position: absolute; inset: 0; z-index: -1; overflow: clip; }
+:where(.pf.h-full) .intro { max-width: 640px; }
+:where(.pf.h-split) .scene { order: 1; }
+:where(.pf.h-split) h1 { font-size: clamp(42px, 4.9vw, 78px); }
+:where(.pf.h-full) h1 { font-size: clamp(44px, 5.8vw, 84px); }
+@media (min-width: 680px) {
+  :where(.pf.h-split) .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+  :where(.pf.h-full) .intro { max-width: min(640px, 58%); }
+}
+@media (max-width: 679px) { :where(.pf.h-full) .hero { align-items: start; padding-bottom: 260px; } }
+:where(.pf.h-center) .intro { justify-self: center; max-width: 980px; text-align: center; }
+:where(.pf.h-center) .lead { margin-inline: auto; }
+:where(.pf.h-center) .cta { justify-content: center; }
+
+/* Menu */
+:where(.pf) .nav { position: sticky; top: 10px; z-index: 5; display: flex; justify-content: center; padding: 0 12px; margin: -28px 0; }
+:where(.pf) .nav ul { display: flex; gap: 4px; max-width: 100%; padding: 6px; overflow-x: auto; scrollbar-width: none; border-radius: calc(var(--r) + 6px); background: var(--nav, var(--ink)); color: var(--nav-ink, var(--bg)); box-shadow: 0 12px 30px #0003; }
+:where(.pf) .nav li { flex: none; }
+:where(.pf) .nav a { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--r); font-size: 15px; font-weight: 600; transition: background 0.3s, color 0.3s; }
+:where(.pf) .nav a:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
+:where(.pf) .nav a[data-on] { background: var(--accent); color: var(--on); }
+
+/* Sections */
+:where(.pf) .sec { position: relative; padding: clamp(56px, 7.4vw, 108px) var(--pad); scroll-margin-top: 10px; }
+:where(.pf) .items { display: grid; gap: var(--gap, clamp(14px, 1.8vw, 24px)); grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); }
+:where(.pf) .item { position: relative; border-radius: var(--r); transition: translate 0.35s, scale 0.35s, box-shadow 0.35s, background 0.35s, border-color 0.35s; }
+:where(.pf) .sub { font-weight: 600; margin-top: 4px; }
+:where(.pf) .note, :where(.pf) .when { font-size: 16px; }
+:where(.pf) .text { max-width: 62ch; margin-top: 10px; }
+:where(.pf) .icon { display: grid; place-items: center; font-size: 30px; }
+:where(.pf) .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+:where(.pf) .tags li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 99px; font-size: 14px; font-weight: 600; background: color-mix(in srgb, currentColor 10%, transparent); }
+:where(.pf) .links { display: flex; flex-wrap: wrap; gap: 0 18px; }
+:where(.pf) .links > * { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; overflow-wrap: anywhere; }
+:where(.pf) .links svg { transition: translate 0.25s; }
+:where(.pf) .links a:hover svg { translate: 4px -4px; }
+:where(.pf) .links a:hover { text-decoration: underline; }
+
+/* Project previews */
+:where(.pf) .cover { overflow: clip; border-radius: calc(var(--r) - 4px); background: var(--cover, var(--accent)); }
+:where(.pf) .cover svg { width: 86%; height: auto; margin: 9% auto -3%; transition: translate 0.5s, rotate 0.5s, scale 0.5s; }
+:where(.pf) .item:hover .cover svg { translate: 0 -4%; scale: 1.04; }
+.pf .c0 { fill: var(--c0); } .pf .c1 { fill: var(--c1); } .pf .c2 { fill: var(--c2); } .pf .c3 { fill: var(--c3); } .pf .cl { fill: var(--cl); }
+.pf .stroke { fill: none; stroke: var(--c0); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Work: cards in two columns, alternating rows, a pile of cards, a sideways strip or a mosaic */
+:where(.pf) .work .item { display: flex; flex-direction: column; background: var(--card); color: var(--card-ink, var(--ink)); padding: 12px; overflow: clip; }
+:where(.pf) .work .body { padding: 20px 14px 14px; }
+:where(.pf.w-scroll) .work .items { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--pad) * -1); padding: 8px var(--pad) 26px; scroll-padding-inline: var(--pad); }
+:where(.pf.w-scroll) .work .item { flex: 0 0 min(82%, 520px); scroll-snap-align: start; }
+@media (min-width: 680px) {
+  :where(.pf.w-grid, .pf.w-bento) .work { --cols: 2; }
+  :where(.pf.w-rows, .pf.w-stack) .work .item { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(16px, 3vw, 48px); }
+  :where(.pf.w-rows) .work { --gap: clamp(28px, 5vw, 72px); }
+  :where(.pf.w-rows) .work .item:nth-child(even) .cover { order: 2; }
+}
+@media (min-width: 1000px) {
+  :where(.pf.w-rows, .pf.w-stack) .work h3 { font-size: clamp(28px, 3vw, 42px); }
+  :where(.pf.w-bento) .work .items { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  :where(.pf.w-bento) .work .item:nth-child(4n + 1), :where(.pf.w-bento) .work .item:nth-child(4n) { grid-column: span 3; }
+  :where(.pf.w-bento) .work .item:nth-child(4n + 2), :where(.pf.w-bento) .work .item:nth-child(4n + 3) { grid-column: span 2; }
+  :where(.pf.w-bento) .work .item:nth-child(4n + 1) .cover, :where(.pf.w-bento) .work .item:nth-child(4n) .cover { aspect-ratio: 16 / 8.6; }
+  :where(.pf.w-bento) .work .cover { aspect-ratio: 16 / 13; }
+}
+@media (min-width: 680px) and (min-height: 660px) {
+  :where(.pf.w-stack) .work .item { position: sticky; top: calc(78px + var(--i) * 14px); min-height: 440px; box-shadow: 0 -14px 40px #0002; }
+}
+
+/* Skills: tiles, hexagons, pills or a large list */
+:where(.pf) .skills { --cols: 2; }
+:where(.pf) .skills .item { background: var(--card); color: var(--card-ink, var(--ink)); }
+:where(.pf.s-tiles) .skills .item { display: flex; flex-direction: column; justify-content: space-between; gap: 34px; min-height: 190px; padding: 20px; }
+:where(.pf.s-tiles) .skills .icon { width: 60px; height: 60px; border-radius: calc(var(--r) * 0.7); background: var(--accent); color: var(--on); transition: rotate 0.4s, scale 0.4s; }
+:where(.pf.s-tiles) .skills .item:hover { translate: 0 -8px; }
+:where(.pf.s-tiles) .skills .item:hover .icon { rotate: -10deg; scale: 1.12; }
+:where(.pf.s-pills) .skills .items { display: flex; flex-wrap: wrap; }
+:where(.pf.s-pills) .skills .item { display: flex; align-items: center; gap: 14px; flex: 1 1 auto; padding: 14px 28px 14px 14px; border-radius: 99px; }
+:where(.pf.s-pills) .skills .icon { width: 58px; height: 58px; border-radius: 50%; background: var(--accent); color: var(--on); }
+:where(.pf.s-pills) .skills .item:hover { scale: 1.05; }
+:where(.pf.s-pills) .skills .sub { margin: 0; font-weight: 400; }
+:where(.pf.s-list) .skills { --cols: 1; --gap: 0 clamp(20px, 5vw, 72px); }
+:where(.pf.s-list) .skills .item { display: flex; align-items: center; gap: 20px; padding: 18px 4px; border-radius: 0; background: none; color: inherit; border-top: 2px solid var(--line); }
+:where(.pf.s-list) .skills .icon { font-size: 36px; color: var(--accent); transition: scale 0.3s, rotate 0.3s; }
+:where(.pf.s-list) .skills h3 { font-size: clamp(24px, 3vw, 40px); }
+:where(.pf.s-list) .skills .item:hover { translate: 12px 0; }
+:where(.pf.s-list) .skills .item:hover .icon { scale: 1.3; rotate: 12deg; }
+:where(.pf.s-hex) .skills .item { display: grid; place-content: center; justify-items: center; text-align: center; aspect-ratio: 1 / 1.12; padding: 16px 10px; border-radius: 0; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); line-height: 1.35; }
+:where(.pf.s-hex) .skills .icon { font-size: 40px; margin-bottom: 8px; color: var(--accent); }
+:where(.pf.s-hex) .skills h3 { font-size: 19px; }
+:where(.pf.s-hex) .skills .item:hover { scale: 1.07; }
+@media (min-width: 680px) {
+  :where(.pf) .skills { --cols: 4; }
+  :where(.pf.s-list) .skills { --cols: 2; }
+}
+
+/* Experience and education: line, cards or split rows. Each closes with Basic Details. */
+:where(.pf) .when { font-weight: 600; }
+:where(.pf.t-line) :is(.experience, .education) .items { position: relative; --gap: clamp(28px, 4vw, 52px); padding-left: clamp(38px, 6vw, 84px); }
+:where(.pf.t-line) :is(.experience, .education) .items::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 4px; border-radius: 4px; background: var(--accent); transform-origin: top; }
+:where(.pf.t-line) :is(.experience, .education) .item::before { content: ""; position: absolute; left: calc(clamp(38px, 6vw, 84px) * -1 + 1px); top: 2px; width: 24px; height: 24px; border-radius: 50%; border: 6px solid var(--accent); background: var(--bg); }
+:where(.pf.t-line) :is(.experience, .education) h3 { font-size: clamp(24px, 3vw, 40px); }
+:where(.pf.t-cards) :is(.experience, .education) .item { padding: clamp(22px, 2.6vw, 36px); background: var(--card); color: var(--card-ink, var(--ink)); }
+:where(.pf.t-cards) :is(.experience, .education) .when { display: inline-block; margin-bottom: 28px; padding: 4px 14px; border-radius: 99px; background: var(--accent); color: var(--on); }
+:where(.pf.t-cards) :is(.experience, .education) .item:hover { translate: 0 -8px; }
+:where(.pf.t-split) :is(.experience, .education) { --gap: 0; }
+:where(.pf.t-split) :is(.experience, .education) .item { padding: 28px 0; border-top: 2px solid var(--line); border-radius: 0; }
+:where(.pf.t-split) :is(.experience, .education) .when { font: var(--bold, 800) clamp(22px, 2.6vw, 34px)/1.15 var(--display); color: var(--accent-text, var(--accent)); }
+:where(.pf.t-split) :is(.experience, .education) h3 { font-size: clamp(24px, 3vw, 40px); }
+@media (min-width: 680px) {
+  :where(.pf.t-split) :is(.experience, .education) .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 0 32px; }
+  :where(.pf.t-split) :is(.experience, .education) .body > :not(.when) { grid-column: 2; }
+  :where(.pf.t-split) :is(.experience, .education) .when { grid-row: 1 / span 4; }
+}
+@media (min-width: 900px) { :where(.pf.t-cards) .education { --cols: 3; } }
+
+/* Objective, contacts and basic details */
+:where(.pf) .objective { --gap: clamp(28px, 4vw, 56px); }
+:where(.pf) .objective .text { font-size: 18px; }
+:where(.pf) .contacts .item { display: flex; align-items: center; gap: 14px; padding: 16px; background: var(--card); color: var(--card-ink, var(--ink)); }
+:where(.pf) .contacts .icon { width: 56px; height: 56px; flex: none; border-radius: calc(var(--r) * 0.7); background: var(--accent); color: var(--on); font-size: 26px; transition: rotate 0.4s; }
+:where(.pf) .contacts .item:hover { translate: 0 -6px; }
+:where(.pf) .contacts .item:hover .icon { rotate: 360deg; }
+:where(.pf) .contacts .links > * { min-height: 32px; font-weight: 400; font-size: 15px; }
+:where(.pf) .contacts .links svg { display: none; }
+:where(.pf) .contacts .links a::after { content: ""; position: absolute; inset: 0; }
+:where(.pf) .basicDetails .item { padding: clamp(24px, 4vw, 56px); background: var(--accent); color: var(--on); }
+:where(.pf) .basicDetails .body { display: flex; flex-direction: column; }
+:where(.pf) .basicDetails h3 { font-size: clamp(30px, 5vw, 64px); order: -1; }
+:where(.pf) .basicDetails .sub { font-size: 20px; }
+@media (min-width: 680px) { :where(.pf) .contacts { --cols: 2; } }
+@media (min-width: 900px) { :where(.pf) :is(.objective, .navigation, .dashboard, .portfolioDesign) { --cols: 3; } }
+@media (min-width: 1100px) { :where(.pf) .contacts { --cols: 3; } }
+
+
+/* Movement. Nothing below runs when the visitor asks for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.pf) { scroll-behavior: smooth; }
+  :where(.pf) .letter { animation: var(--letters) 0.9s calc(var(--i) * 38ms) cubic-bezier(0.2, 1.2, 0.3, 1) both; }
+  :where(.pf) .photo, :where(.pf) .role, :where(.pf) .lead, :where(.pf) .facts, :where(.pf) .cta { animation: up 0.8s 0.7s both; }
+  :where(.pf) .lead { animation-delay: 0.85s; }
+  :where(.pf) .facts { animation-delay: 0.95s; }
+  :where(.pf) .cta { animation-delay: 1.05s; }
+  .pf .grow { transform-box: fill-box; transform-origin: bottom; animation: grow 5s infinite both; }
+  .pf .pop { transform-box: fill-box; transform-origin: center; animation: pop 3s infinite; }
+  .pf .bounce { animation: bounce 2.4s infinite; }
+  .pf .drag { animation: drag 6s infinite ease-in-out; }
+  /* Appears while scrolling; browsers without scroll timelines simply show the page. */
+  @supports (animation-timeline: view()) {
+    :where(.pf) .item, :where(.pf) h2 { animation: var(--reveal) linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+    :where(.pf.w-stack) .work .item, :where(.pf.w-scroll) .work .item { animation: none; }
+    :where(.pf.t-line) :is(.experience, .education) .items::before { animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 55%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .pf *, .pf *::before, .pf *::after { animation: none !important; transition: none !important; } }
+@keyframes rise { from { opacity: 0; transform: translateY(0.9em) rotate(8deg); } }
+@keyframes fall { from { opacity: 0; transform: translateY(-1.4em) rotate(-14deg); } }
+@keyframes turn { from { opacity: 0; transform: perspective(500px) rotateX(-100deg); } }
+@keyframes grow-in { from { opacity: 0; transform: scale(0.1); } }
+@keyframes side { from { opacity: 0; transform: translateX(-0.8em) skewX(24deg); } }
+@keyframes up { from { opacity: 0.15; transform: translateY(70px); } }
+@keyframes zoom { from { opacity: 0.15; transform: scale(0.78); } }
+@keyframes swing { from { opacity: 0.15; transform: perspective(1000px) rotateX(-38deg) translateY(60px); } }
+@keyframes slide { from { opacity: 0.15; transform: translateX(-70px); } }
+@keyframes drop { from { opacity: 0.15; transform: translateY(-50px) rotate(-3deg); } }
+@keyframes draw { from { transform: scaleY(0); } }
+@keyframes grow { 0% { transform: scaleY(0.1); } 25%, 85% { transform: none; } 100% { transform: scaleY(0.1); } }
+@keyframes pop { 0%, 60%, 100% { transform: none; } 75% { transform: scale(1.16); } }
+@keyframes bounce { 0%, 60%, 100% { transform: none; } 72% { transform: translateY(-9px); } 84% { transform: translateY(2px); } }
+@keyframes drag { 0%, 15% { transform: none; } 30% { transform: translate(148px, 14px) rotate(4deg); } 40%, 60% { transform: translate(148px, 10px); } 75% { transform: translate(296px, -44px) rotate(4deg); } 85%, 97% { transform: translate(296px, -50px); } }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes float { 50% { transform: translateY(-18px); } }
+@keyframes march { to { transform: translateX(-50%); } }

@@ -1,0 +1,18 @@
+.blueprint {
+  --bg: #1b4a8a; --ink: #fff; --line: #ffffff66;
+  font-family: Saira, sans-serif;
+  background: linear-gradient(#ffffff14 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, #ffffff14 1px, transparent 1px) 0 0 / 24px 100%, #1b4a8a;
+  h1, h2, h3, text { font-family: "Saira Condensed", sans-serif; font-weight: 600; }
+  h1 { font-size: clamp(40px, 7vw, 76px); }
+  .nav { border-block: 1px solid var(--line); }
+  .sec + .sec { border-top: 1px dashed var(--line); }
+  .item { padding: 18px; border: 1px solid #fff; outline: 1px solid var(--line); outline-offset: 4px; background: #1b4a8a; }
+  .items { --gap: 26px; }
+  .tags li { padding: 1px 8px; border: 1px dashed #ffffffb0; }
+  .skills .item { border-radius: 0 18px 0 0; }
+ 
+}
+
+.blueprint .copyright { --cp-bg: #1b4a8a; --cp-ink: #fff; --cp-mark: #fff; --cp-on: #1b4a8a; --cp-r: 0px; --cp-move: cp-pulse; --cp-border: 2px dashed #fff; --cp-shadow: none; --cp-line: 1px dashed #fff; }
+.blueprint { --name-width: 6.4em; }
+.blueprint .objective { --o-bg: #0b6b78; --o-ink: #ffffff; --o1: #ffffff; --t1: #111111; --o2: #bcd7ff; --t2: #111111; --o3: #ffe58a; --t3: #111111; --o-r: 0px; --o-shadow: none; }

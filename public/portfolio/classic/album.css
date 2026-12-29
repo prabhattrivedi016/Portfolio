@@ -1,0 +1,26 @@
+.album {
+  --bg: #0c4a4f; --ink: #fff; color-scheme: dark;
+  font-family: "DM Sans", sans-serif;
+  h1, h2, text { font-family: Syne, sans-serif; font-weight: 800; }
+  .hero { padding-bottom: 24px; }
+  .cta a { border-radius: 99px; border: 0; background: #ff5a4f; color: #1c0503; }
+  .nav { background: #08373b; }
+  .sec { display: grid; gap: 8px 40px; }
+  .sec:nth-child(even) { background: #ffd8cf; color: #0a3438; }
+  h2 { font-size: clamp(22px, 2.3vw, 30px); }
+  h3 { font-weight: 600; font-size: 20px; }
+  .items { --cols: 1; --gap: 0; counter-reset: track; align-self: start; }
+  .item { position: relative; padding: 16px 0 16px 52px; border-top: 1px solid color-mix(in srgb, currentColor 40%, transparent); }
+  .item::before { counter-increment: track; content: counter(track); position: absolute; left: 4px; top: 11px; font: 800 24px Syne, sans-serif; color: #ff8f86; }
+  .sec:nth-child(even) .item::before { color: #b52a22; }
+  .tags { gap: 2px 14px; font-weight: 600; }
+ 
+  @media (min-width: 860px) {
+    .sec { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
+    .skills .items, .contacts .items { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  }
+}
+
+.album .copyright { --cp-bg: #ff5a4f; --cp-ink: #1c0503; --cp-mark: #1c0503; --cp-on: #ffd8cf; --cp-r: 60px; --cp-move: cp-spin; }
+.album { --name: 5.6cqi; --name-width: 12em; }
+.album .objective { --o-bg: #b9e3df; --o-ink: #111111; --o1: #ff5a4f; --t1: #111111; --o2: #0f4c4a; --t2: #ffffff; --o3: #ffc46b; --t3: #111111; --o-r: 14px; }

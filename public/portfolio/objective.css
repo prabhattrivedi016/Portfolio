@@ -1,0 +1,19 @@
+/*
+ * Objective section of every design: a card for each objective, in three colors that repeat.
+ * --o-bg, --o-ink: section background and heading
+ * --o1, --o2, --o3: card colors   --t1, --t2, --t3: their text   --o-r: corners
+ * --o-border, --o-shadow: frame
+ */
+#objective { background: var(--o-bg); color: var(--o-ink); }
+.objective .items { gap: clamp(14px, 1.8vw, 24px); }
+.objective .items > .item { --o: var(--o1); --t: var(--t1); position: relative; isolation: isolate; overflow: hidden; display: block; min-height: 190px; margin: 0; padding: clamp(22px, 2.4vw, 32px); border: var(--o-border, 0 solid); border-radius: var(--o-r, var(--r, 12px)); outline: 0; background: var(--o); color: var(--t); box-shadow: var(--o-shadow, 0 12px 28px #0002); mask: none; transition: translate 0.3s; }
+.objective .items > .item:nth-child(3n + 2) { --o: var(--o2); --t: var(--t2); }
+.objective .items > .item:nth-child(3n) { --o: var(--o3); --t: var(--t3); }
+.objective .items > .item:hover { translate: 0 -8px; scale: 1; }
+.objective .item > *, .objective .item .body > * { padding-right: 0; color: inherit; }
+.objective .items > .item h3 { color: inherit; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; }
+.objective .item .text { max-width: none; margin-top: 12px; font-size: 17px; line-height: 1.55; }
+/* Rings in the corner */
+.objective .items > .item::before { content: none; }
+.objective .items > .item::after { content: ""; position: absolute; z-index: -1; inset: auto -46px -46px auto; width: 130px; height: 130px; border: 16px solid; border-radius: 50%; background: radial-gradient(circle, currentColor 32%, transparent 34%); color: inherit; opacity: 0.12; transition: scale 0.4s; }
+.objective .items > .item:hover::after { scale: 1.5; }

@@ -1,0 +1,37 @@
+/*
+ * Last section of every design. A design changes it with these variables:
+ * --cp-bg, --cp-ink: panel        --cp-mark, --cp-on: tile with the initials
+ * --cp-r: corners                 --cp-border, --cp-shadow: frame
+ * --cp-move: movement of the tile (cp-float, cp-spin, cp-flip, cp-pulse or cp-tilt)
+ */
+:where(.copyright) { padding: clamp(36px, 5vw, 64px) var(--pad); perspective: 900px; }
+:where(.copyright .panel) { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr auto; align-items: center; width: fit-content; max-width: 100%; margin-inline: auto; padding: 16px; border: var(--cp-border, 0 solid); border-radius: min(var(--cp-r, 24px), 60px); background: var(--cp-bg, var(--nav, var(--ink))); color: var(--cp-ink, var(--nav-ink, var(--bg))); box-shadow: var(--cp-shadow, 0 14px 34px #0003); }
+:where(.copyright .mark) { display: grid; place-items: center; width: 72px; height: 72px; border-radius: min(var(--cp-mark-r, var(--cp-r, 24px)), 50px); background: var(--cp-mark, var(--accent)); color: var(--cp-on, var(--on)); font-family: var(--display, inherit); font-size: 28px; font-weight: 800; line-height: 1; }
+:where(.copyright .part) { display: grid; gap: 3px; margin: 0; padding: 6px 30px; font-size: 16px; line-height: 1.35; }
+:where(.copyright .part + .part) { border-left: var(--cp-line, 2px solid color-mix(in srgb, currentColor 30%, transparent)); }
+:where(.copyright b) { font-size: 21px; font-weight: 700; line-height: 1.2; }
+/* Light that passes over the panel */
+:where(.copyright .panel)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 42%, color-mix(in srgb, currentColor 20%, transparent) 50%, transparent 58%); translate: -100%; pointer-events: none; }
+
+@media (max-width: 639px) {
+  :where(.copyright .panel) { grid-template-columns: auto 1fr; width: 100%; border-radius: min(var(--cp-r, 24px), 32px); }
+  :where(.copyright .mark) { width: 60px; height: 60px; font-size: 23px; }
+  :where(.copyright .part) { padding: 0 0 0 14px; }
+  :where(.copyright b) { font-size: 18px; }
+  :where(.copyright .part + .part) { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 10px; margin-top: 14px; padding: 12px 0 0; border-left: 0; border-top: var(--cp-line, 2px solid color-mix(in srgb, currentColor 30%, transparent)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.copyright .panel)::after { animation: cp-shine 5s infinite; }
+  :where(.copyright .mark) { animation: var(--cp-move, cp-float) 4s infinite ease-in-out; }
+  @supports (animation-timeline: view()) {
+    :where(.copyright .panel) { animation: cp-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+}
+@keyframes cp-shine { 55%, 100% { translate: 100%; } }
+@keyframes cp-rise { from { opacity: 0.2; transform: translateY(50px) rotateX(-30deg); } }
+@keyframes cp-float { 50% { transform: translateY(-5px); } }
+@keyframes cp-spin { 0%, 55% { transform: none; } 85%, 100% { transform: rotate(360deg); } }
+@keyframes cp-flip { 0%, 55% { transform: none; } 85%, 100% { transform: rotateY(360deg); } }
+@keyframes cp-pulse { 50% { transform: scale(0.9); } }
+@keyframes cp-tilt { 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }

@@ -1,0 +1,24 @@
+.coast {
+  --bg: #fff; --ink: #12363d; --accent: #e2483d; --extra: #ffb84d; --card: #e4f5f3; --hero-bg: #ffd3b0; --hero-ink: #4b1c2b; --display: Fraunces, serif; --body: Karla, sans-serif; --bold: 600; --nav: #0c5a63; --nav-ink: #fff; --reveal: up; --r: 28px;
+  .hero { align-items: start; min-height: min(100vh, 940px); background: linear-gradient(#ff9f80, #ffd3b0 48%, #ffe9cf 70%); }
+  .sun { position: absolute; right: 16%; bottom: 25%; width: clamp(150px, 24vw, 330px); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(#fff3c4, #ffb84d); box-shadow: 0 0 0 26px #ffdf9c66, 0 0 0 60px #ffdf9c40; }
+  .bird { position: absolute; width: calc(54px - var(--i) * 12px); top: calc(16% + var(--i) * 8%); right: calc(16% + var(--i) * 9%); fill: none; stroke: #4b1c2b; stroke-width: 4; stroke-linecap: round; }
+  .wave { position: absolute; left: 0; width: 200%; height: 34%; bottom: calc(var(--i) * 0px + (3 - var(--i)) * 6% - 3%); }
+  .wave svg { width: 100%; height: 100%; fill: #7fd1cb; } .wave:nth-of-type(2) svg { fill: #3fb0b0; } .wave:nth-of-type(3) svg { fill: #16868c; } .wave:nth-of-type(4) svg { fill: #0c5a63; }
+  .boat { position: absolute; width: clamp(90px, 13vw, 180px); left: 56%; bottom: 23%; transform-origin: 50% 90%; }
+  .lead { max-width: 46ch; } .cta a:first-child { color: #fff; }
+  .work .item { background: none; padding: 0; } .work .cover { --cover: #16868c; border-radius: 28px 90px 28px 28px; } .work .item:nth-child(even) .cover { --cover: #ffb84d; border-radius: 90px 28px 28px 28px; }
+  .skills { background: #16868c; color: #fff; } .skills .item { color: #12363d; background: #fff; }
+  @media (max-width: 679px) { .bird { display: none; } .sun { bottom: 20%; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .wave { animation: march calc(34s - var(--i) * 6s) linear infinite; } .wave:nth-of-type(even) { animation-direction: reverse; }
+    .boat { animation: rock 5s infinite ease-in-out; } .bird { animation: fly 9s calc(var(--i) * -2s) infinite ease-in-out; } .sun { animation: float 9s infinite ease-in-out; }
+  }
+}
+@keyframes rock { 0%, 100% { transform: rotate(-5deg); } 50% { transform: translate(-26px, 9px) rotate(6deg); } }
+@keyframes fly { 50% { transform: translate(-90px, -26px) scaleY(0.6); } }
+/* Card behind the text, so it stays readable over the scenery */
+.coast .intro { padding: clamp(16px, 2.6vw, 36px); background: #fff0dcf2; border-radius: 28px; }
+
+.coast .copyright { --cp-move: cp-tilt; --cp-r: var(--r); }
+.coast .objective { --o-bg: #bfe3dc; --o-ink: #111111; --o1: #e2483d; --t1: #111111; --o2: #0c5a63; --t2: #ffffff; --o3: #7a3b69; --t3: #ffffff;  }

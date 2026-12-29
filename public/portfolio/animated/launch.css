@@ -1,0 +1,22 @@
+.launch {
+  --bg: #fff; --ink: #1c2450; --accent: #e23b4e; --extra: #ffc93d; --card: #eef3fb; --hero-bg: #2c5fd6; --hero-ink: #fff; --display: "Lilita One", sans-serif; --body: Lexend, sans-serif; --bold: 400; --letters: rise; --reveal: up; --r: 24px;
+  h1 { font-size: clamp(48px, 6.4vw, 104px); letter-spacing: 0; line-height: 0.95; }
+  .hero { background: linear-gradient(#22307c, #2c5fd6 55%, #6fb2f2); padding-block: 0; } .intro { padding-block: 48px 72px; }
+  .sky { position: relative; height: clamp(440px, 62vw, 800px); max-height: 92vh; }
+  .rocket { position: absolute; width: auto !important; height: 78% !important; left: 50%; top: 4%; translate: -50% 0; transform-origin: 50% 40%; rotate: calc(8deg + var(--mx) * 5deg); } .flame { transform-origin: 110px 296px; }
+  .streak { position: absolute; top: -20%; width: 4px; height: 70px; border-radius: 4px; background: linear-gradient(transparent, #fff); opacity: 0.7; }
+  .planet { position: absolute; width: 26%; right: 0; top: 7%; fill: #ffc93d; } .planet path { fill: #e59b1c; } .planet ellipse { fill: none; stroke: #fff; stroke-width: 5; }
+  .puff { position: absolute; bottom: calc(-7% + (var(--i) * 5% - 20%) * 0); width: 34%; aspect-ratio: 1; border-radius: 50%; background: #fff; left: calc(var(--i) * 11% - 12%); bottom: -14%; } .puff:nth-of-type(even) { background: #dbe9fb; bottom: -8%; width: 26%; }
+  .work .item { background: none; padding: 0; } .work .cover { --cover: #2c5fd6; } .work .item:nth-child(even) .cover { --cover: #ffc93d; } .work .item:nth-child(3n) .cover { --cover: #e23b4e; } .item:hover .cover svg { translate: 0 -9%; rotate: -2deg; }
+  .skills { background: #ffc93d; } .skills .item { background: #fff; } .skills .item:hover { translate: 0 -18px; } .skills .item:hover .icon { background: #2c5fd6; }
+  @media (prefers-reduced-motion: no-preference) { .rocket { animation: hum 0.16s infinite, lift-off 5s infinite ease-in-out; } .flame { animation: burn 0.22s infinite alternate; } .streak { animation: streak 1.5s calc(var(--i) * -0.37s) linear infinite; } .puff { animation: puff 4s calc(var(--i) * -0.6s) infinite ease-in-out; } }
+}
+@keyframes hum { 50% { margin-left: 2px; } }
+@keyframes lift-off { 50% { transform: translateY(-26px); } }
+@keyframes burn { to { transform: scale(0.9, 1.22); } }
+@keyframes streak { from { top: -20%; } to { top: 104%; } }
+@keyframes puff { 50% { transform: scale(1.16) translateY(-10px); } }
+
+.launch .copyright { --cp-move: cp-float; --cp-r: var(--r); }
+.launch { --name: 8cqi; }
+.launch .objective { --o-bg: #5a2a9c; --o-ink: #ffffff; --o1: #d4324a; --t1: #ffffff; --o2: #ffc93d; --t2: #111111; --o3: #6fb2f2; --t3: #111111;  }

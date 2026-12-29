@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Pages inside .light-only stay light when the device uses dark mode. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:not(.light-only *) {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  --animate-shimmer: shimmer 1.5s linear infinite;
+
+  @keyframes shimmer {
+    from {
+      background-position: 150% 0;
+    }
+    to {
+      background-position: -50% 0;
+    }
+  }
+}
+
+@layer components {
+  .skeleton {
+    @apply animate-shimmer rounded-lg bg-linear-to-r from-slate-200 from-35% via-slate-50 to-slate-200 to-65% bg-size-[200%_100%] motion-reduce:animate-none;
+  }
+
+  .input-field {
+    @apply w-full px-3.5 py-2 border border-gray-200 rounded-lg bg-white text-gray-800 shadow-sm mb-1
+      placeholder:text-gray-400
+      outline-none transition-all duration-150 
+      hover:border-gray-300
+      focus:border-zinc-800 focus:ring-4 focus:ring-zinc-800/15 focus:shadow-none
+      disabled:bg-gray-50 disabled:text-gray-400 disabled:cursor-not-allowed;
+  }
+
+  .save-btn {
+    @apply bg-zinc-800 hover:bg-zinc-700 text-white rounded-lg px-4 py-2 text-base font-semibold shadow-sm transition active:scale-98 cursor-pointer;
+  }
+}

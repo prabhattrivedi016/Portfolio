@@ -1,0 +1,22 @@
+.neon {
+  --bg: #2a1233; --ink: #fdf0ff; --accent: #ff5fa8; --on: #2a0a1c; --extra: #5fe3ff; --card: #3a1c46; --line: #7d5590; --mute: #e6cfee; --display: "Tilt Neon", sans-serif; --body: Quicksand, sans-serif; --bold: 400; --letters: up; --reveal: up; --r: 22px; --nav: #14071a; --nav-ink: #fdf0ff; --c0: #221029; --cl: #6d4a7c; color-scheme: dark; font-weight: 500;
+  .hero { background: radial-gradient(ellipse at 50% 40%, transparent, #14071a 88%), linear-gradient(#1c0a24 4px, transparent 4px) 0 0 / 100% 40px, linear-gradient(90deg, #1c0a24 4px, transparent 4px) 0 0 / 88px 80px, linear-gradient(90deg, #1c0a24 4px, transparent 4px) 44px 40px / 88px 80px, #4a2140; background-repeat: repeat, repeat, repeat-x, repeat-x; background: radial-gradient(ellipse at 50% 40%, transparent, #14071a 88%), repeating-linear-gradient(#1c0a24 0 4px, transparent 4px 40px), repeating-linear-gradient(90deg, #1c0a24 0 4px, transparent 4px 88px), #4a2140; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, #ff5fa84d, transparent 60%); }
+  h1 { font-size: clamp(56px, 10vw, 150px); color: #fff0f7; text-shadow: 0 0 6px #ff5fa8, 0 0 18px #ff5fa8, 0 0 44px #ff2d8a, 0 0 90px #ff2d8a; }
+  .role { font: 400 clamp(26px, 3.6vw, 48px) var(--display); color: #e6fbff; text-shadow: 0 0 6px #35d6ff, 0 0 20px #35d6ff, 0 0 46px #0aa6ff; }
+  .tube { position: absolute; width: clamp(84px, 12vw, 180px) !important; fill: none; stroke: #ffe9b0; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 5px #ffb43d) drop-shadow(0 0 16px #ff8a1f); }
+  .t1 { left: 5%; top: 10%; } .t2 { right: 5%; top: 9%; stroke: #d9fff0; filter: drop-shadow(0 0 5px #3dffb0) drop-shadow(0 0 16px #12c98a); } .t3 { right: 9%; bottom: 12%; width: clamp(56px, 8vw, 120px) !important; }
+  h2 { color: #fff0f7; text-shadow: 0 0 5px #ff5fa8, 0 0 20px #ff2d8a; } .sec:nth-child(even) h2 { color: #e6fbff; text-shadow: 0 0 5px #35d6ff, 0 0 20px #0aa6ff; }
+  .item:not(.objective .item, .basicDetails .item) { box-shadow: 0 0 0 2px #ff5fa8, 0 0 16px #ff5fa855, inset 0 0 16px #ff5fa822; } .item:nth-child(even):not(.objective .item) { box-shadow: 0 0 0 2px #35d6ff, 0 0 16px #35d6ff55, inset 0 0 16px #35d6ff22; --accent: #5fe3ff; } .item:hover:not(.objective .item) { box-shadow: 0 0 0 3px #ffe9b0, 0 0 40px #ffb43d99; }
+  .cover { --cover: #571f4d; } .work .item:nth-child(even) .cover { --cover: #16425a; }
+  .education .item { --on: #14071a; }
+  @media (max-width: 679px) { .t1, .t2 { display: none; } .t3 { right: 42%; bottom: 7%; } .hero { padding-bottom: 170px; } }
+  @media (prefers-reduced-motion: no-preference) { .letter:nth-child(3n + 2) { animation: up 0.8s both, flicker 7s 2s infinite; } .t1 { animation: flicker 6s infinite; } .t3 { animation: flicker 4.4s -2s infinite; } .steam { stroke-dasharray: 60; animation: steam 3s linear infinite; } .glow { animation: glow 5s infinite; } }
+}
+@keyframes flicker { 0%, 18%, 22%, 53%, 57%, 100% { opacity: 1; } 20%, 55% { opacity: 0.35; } }
+@keyframes steam { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+@keyframes glow { 50% { opacity: 0.55; } }
+
+.neon .copyright { --cp-move: cp-pulse; --cp-r: var(--r); --cp-border: 2px solid #ff5fa8; --cp-shadow: 0 0 30px #ff2d8a99; }
+.neon { --name: 8cqi; --name-max: 88px; }
+.neon .objective { --o-bg: #3a1266; --o-ink: #ffffff; --o1: #ff5fa8; --t1: #111111; --o2: #5fe3ff; --t2: #111111; --o3: #ffe9b0; --t3: #111111; --o-shadow: 0 0 26px #ff2d8a66; }

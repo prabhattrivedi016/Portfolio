@@ -1,0 +1,16 @@
+.isometric {
+  --bg: #fff; --ink: #1d1a3d; --accent: #3a49f0; --extra: #ff7a59; --card: #f0f1ff; --hero-bg: #ffd84d; --display: Rubik, sans-serif; --body: Rubik, sans-serif; --letters: fall; --reveal: drop; --r: 16px;
+  .hero { padding-block: 32px 56px; }
+  .ground { fill: #f5b91f; } .flow { fill: none; stroke: #fff; stroke-width: 6; stroke-dasharray: 16 14; }
+  .box .top { fill: #8790ff; } .box .left { fill: #3a49f0; } .box .right { fill: #2430b8; }
+  .k1 .top { fill: #ffab94; } .k1 .left { fill: #ff7a59; } .k1 .right { fill: #d4502f; } .k2 .top { fill: #7fe3d4; } .k2 .left { fill: #22bfa8; } .k2 .right { fill: #12907e; } .k3 .top { fill: #fff; } .k3 .left { fill: #dfe1f5; } .k3 .right { fill: #b8bce0; }
+  .work .item { border-bottom: 8px solid #c9cdf8; } .work .item:hover { translate: 0 -10px; } .work .cover { --cover: #3a49f0; } .work .item:nth-child(even) .cover { --cover: #ff7a59; } .work .item:nth-child(3n) .cover { --cover: #22bfa8; }
+  .skills { background: #3a49f0; color: #fff; } .skills .item { color: #1d1a3d; background: #fff; } .skills .item:nth-child(3n + 2) { background: #ffd84d; } .skills .item:nth-child(3n) { background: #ffc7b8; }
+  .contacts { background: #ffd84d; } .contacts .item { background: #fff; border-bottom: 6px solid #e0b120; }
+  @media (prefers-reduced-motion: no-preference) { .box { animation: lift 4.6s calc(var(--i) * -0.7s) infinite ease-in-out; } .flow { animation: flow 1.4s linear infinite; } }
+}
+@keyframes lift { 50% { transform: translateY(-20px); } }
+@keyframes flow { to { stroke-dashoffset: -30; } }
+
+.isometric .copyright { --cp-move: cp-float; --cp-r: var(--r); --cp-shadow: 10px 10px 0 var(--accent); }
+.isometric .objective { --o-bg: #ffe08a; --o-ink: #111111; --o1: #3a49f0; --t1: #ffffff; --o2: #ff7a59; --t2: #111111; --o3: #2fb79a; --t3: #111111;  }

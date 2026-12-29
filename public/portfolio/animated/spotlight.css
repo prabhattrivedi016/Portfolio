@@ -1,0 +1,21 @@
+.spotlight {
+  --bg: #f4efe9; --ink: #1a0b0e; --accent: #c4122f; --accent-text: #c4122f; --extra: #f2c14e; --hero-bg: #1a0508; --hero-ink: #fff; --display: Anton, sans-serif; --body: "Instrument Sans", sans-serif; --bold: 400; --letters: fall; --reveal: drop; --r: 4px;
+  .hero { background: repeating-linear-gradient(90deg, #5c0a18 0 3%, #8a1024 5.5%, #6d0c1c 8%, #5c0a18 9%); box-shadow: inset 0 -120px 120px #1a0508, inset 0 60px 100px #1a0508cc; }
+  h1 { font-size: clamp(62px, 10.5vw, 170px); line-height: 1.02; letter-spacing: 0; text-transform: uppercase; }
+  .intro { max-width: none; } .role { color: #f7d98a; }
+  .lead { text-shadow: 0 0 12px #1a0508, 0 0 4px #1a0508; }
+  .beam { position: absolute; top: -12%; left: 50%; width: 80vmax; height: 130%; margin-left: -40vmax; transform-origin: 50% 0; background: linear-gradient(#fff6d870, #fff6d818 70%, transparent); clip-path: polygon(48.5% 0, 51.5% 0, 70% 100%, 30% 100%); rotate: -16deg; }
+  .beam.two { rotate: 18deg; }
+  .floor { position: absolute; left: 15%; right: 15%; bottom: -13%; height: 30%; border-radius: 50%; background: radial-gradient(#ffe9b0cc, transparent 68%); }
+  h2 { font-size: clamp(56px, 11vw, 160px); text-transform: uppercase; }
+  .work .item { background: #1a0b0e; color: #fff; padding: 18px; } .work .cover { --cover: #c4122f; } .work .item:nth-child(even) { background: #c4122f; } .work .item:nth-child(even) .cover { --cover: #1a0b0e; } .work .item:nth-child(3n) { background: #f2c14e; color: #1a0b0e; }
+  .skills { background: #1a0b0e; color: #fff; --line: #ffffff40; } .skills .icon { color: #f2c14e; }
+
+  .contacts .item { background: #fff; }
+  @media (prefers-reduced-motion: no-preference) { .beam { animation: sway 8s infinite ease-in-out; } .beam.two { animation-direction: reverse; animation-duration: 10s; } }
+}
+@keyframes sway { 0%, 100% { rotate: -22deg; } 50% { rotate: 22deg; } }
+
+.spotlight .copyright { --cp-move: cp-pulse; --cp-r: var(--r); --cp-shadow: 0 0 70px #f7d98a88; --cp-line: 2px solid #f7d98a; }
+.spotlight { --name: 10cqi; --name-max: 118px; }
+.spotlight .objective { --o-bg: #e9d3a6; --o-ink: #111111; --o1: #c4122f; --t1: #ffffff; --o2: #f2c14e; --t2: #111111; --o3: #1a0508; --t3: #ffffff;  }

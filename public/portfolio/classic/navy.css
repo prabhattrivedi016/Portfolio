@@ -1,0 +1,26 @@
+.navy {
+  --bg: #fff; --ink: #14263b;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  h1, h2, h3 { font-weight: 800; }
+  h2, h3 { color: #0f3a6b; }
+  .hero { background: #0f3a6b; color: #fff; padding-bottom: 0; }
+  .art { align-self: end; }
+  .art svg { overflow: visible; }
+  .intro { padding-bottom: clamp(28px, 5vw, 72px); }
+  .cta a { border-radius: 8px; border-color: #7fb0dd; }
+  .cta a:first-child { background: #fff; border-color: #fff; color: #0f3a6b; }
+  .nav { background: #0a2a4f; color: #fff; }
+  .sec:nth-child(even) { background: #eaf2fb; }
+  .work .item, .education .item, .contacts .item, .basicDetails .item { padding: 22px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px #cfdded, 0 8px 20px #0f3a6b12; }
+  .tags li { padding: 3px 10px; border-radius: 6px; background: #e0ecf8; color: #0f3a6b; }
+  .skills .item { padding: 16px; border-radius: 12px; background: #0f3a6b; color: #fff; }
+  .skills h3 { color: #fff; }
+  .experience .item { padding: 24px; border-radius: 14px; background: #0b5394; color: #fff; }
+  .experience h3 { color: #fff; font-size: 24px; }
+  .objective .text { font-size: 17px; }
+  .links a { color: #0b5394; font-weight: 600; }
+ 
+}
+
+.navy .copyright { --cp-bg: #0f3a6b; --cp-ink: #fff; --cp-mark: #fff; --cp-on: #0f3a6b; --cp-r: 16px; --cp-move: cp-float; }
+.navy .objective { --o-bg: #d6ccf5; --o-ink: #111111; --o1: #0f3a6b; --t1: #ffffff; --o2: #2a70b3; --t2: #ffffff; --o3: #ffc857; --t3: #111111;  }

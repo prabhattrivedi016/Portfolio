@@ -1,0 +1,25 @@
+.elements {
+  --bg: #fff; --ink: #16202c; --c: #ffcf5c;
+  font-family: Lexend, sans-serif;
+  h1, h2, h3 { font-weight: 700; }
+  .hero { background: #16202c; color: #fff; }
+  .table { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; counter-reset: atom; }
+  .table li { position: relative; display: grid; place-items: center; aspect-ratio: 1; padding-top: 12px; border-radius: 6px; background: var(--c); color: #16202c; font-size: clamp(18px, 2.6vw, 32px); font-weight: 700; line-height: 1; }
+  .table li::before { counter-increment: atom; content: counter(atom); position: absolute; left: 6px; top: 6px; font-size: 13px; font-weight: 400; }
+  .sec:nth-child(7n + 2), [data-group="1"] { --c: #ff9e8a; } .sec:nth-child(7n + 3), [data-group="2"] { --c: #8fdcc2; } .sec:nth-child(7n + 4), [data-group="3"] { --c: #9cc9ff; }
+  .sec:nth-child(7n + 5), [data-group="4"] { --c: #d9b8ff; } .sec:nth-child(7n + 6), [data-group="5"] { --c: #c9e265; } .sec:nth-child(7n), [data-group="6"] { --c: #ffb3d6; }
+  .cta a { border-radius: 6px; border: 0; background: #ffcf5c; color: #16202c; }
+  .nav { background: #ffcf5c; }
+  h2 { width: fit-content; padding: 6px 14px; border-radius: 6px; background: var(--c); }
+  .items { --gap: 14px; }
+  .item { position: relative; padding: 16px 16px 16px 88px; min-height: 88px; border-radius: 8px; border: 2px solid var(--c); }
+  .item::before { content: attr(data-symbol); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 4px 0 6px; background: var(--c); font-size: 28px; font-weight: 700; }
+  h3 { font-size: 18px; }
+  .tags li { padding: 2px 9px; border-radius: 4px; background: color-mix(in srgb, var(--c) 45%, #fff); }
+  .skills .item { padding: 84px 14px 14px; }
+  @media (max-width: 899px) { .work { --cols: 1; } }
+ 
+}
+
+.elements .copyright { --cp-bg: #16202c; --cp-ink: #fff; --cp-mark: #ffcf5c; --cp-on: #16202c; --cp-r: 8px; --cp-move: cp-flip; }
+.elements .objective { --o-bg: #d9ccff; --o-ink: #111111; --o1: #ffcf5c; --t1: #111111; --o2: #ffb3d6; --t2: #111111; --o3: #8fdcc2; --t3: #111111; --o-r: 8px; }

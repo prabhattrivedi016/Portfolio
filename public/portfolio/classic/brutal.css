@@ -1,0 +1,30 @@
+.brutal {
+  --bg: #fff; --ink: #000;
+  font-family: Archivo, sans-serif;
+  h1, h2, h3 { font-family: "Archivo Black", sans-serif; font-weight: 400; }
+  h1 { font-size: clamp(44px, 9vw, 124px); line-height: 0.9; letter-spacing: -0.03em; }
+  .hero { padding: 0; gap: 0; align-items: stretch; border-bottom: 5px solid #000; }
+  .intro { padding: clamp(24px, 5vw, 64px); }
+  .art { max-width: none; display: grid; place-items: center; min-height: 240px; overflow: hidden; background: #ff7ab8; }
+  .mono { font: 400 clamp(180px, 34vw, 480px) / 0.8 "Archivo Black", sans-serif; letter-spacing: -0.08em; }
+  .cta a { border-width: 4px; }
+  .cta a:hover, .nav a:hover { background: #000; color: #fff; text-decoration: none; }
+  .nav { padding: 0; }
+  .nav ul { gap: 0; }
+  .nav li { flex: 1 1 auto; border: solid #000; border-width: 0 5px 5px 0; margin-right: -5px; }
+  .nav a { justify-content: center; padding: 0 16px; min-height: 56px; }
+  .sec { padding: 0; border-bottom: 5px solid #000; }
+  h2 { margin: 0; padding: 20px clamp(16px, 5vw, 64px); font-size: clamp(38px, 7.6vw, 96px); line-height: 0.95; letter-spacing: -0.03em; }
+  .items { --gap: 0; border-top: 5px solid #000; overflow: hidden; }
+  .item { padding: 22px clamp(16px, 2.4vw, 32px); margin: 0 -5px -5px 0; border: solid #000; border-width: 0 5px 5px 0; }
+  h3 { font-size: 22px; }
+  .sec:nth-child(3n + 1) h2 { background: #ff7ab8; } .sec:nth-child(3n) h2 { background: #7cc4ff; }
+  .tags li { padding: 2px 8px; border: 2px solid #000; font-weight: 600; }
+ 
+}
+
+.brutal .copyright { --cp-bg: #ff7ab8; --cp-ink: #000; --cp-mark: #000; --cp-on: #fff; --cp-r: 0px; --cp-move: cp-flip; --cp-border: 5px solid #000; --cp-shadow: none; --cp-line: 5px solid #000; }
+.brutal { --name: 7.4cqi; }
+.brutal .objective { --o-bg: #c8a2ff; --o-ink: #111111; --o1: #ff7ab8; --t1: #111111; --o2: #7cc4ff; --t2: #111111; --o3: #ffe600; --t3: #111111; --o-r: 0px; --o-border: 5px solid #000; --o-shadow: none; }
+.brutal .objective .items { padding: 16px; }
+.brutal #objective h2 { background: var(--o-bg); }

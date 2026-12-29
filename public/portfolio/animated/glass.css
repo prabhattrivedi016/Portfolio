@@ -1,0 +1,17 @@
+.glass {
+  --bg: #0e6f8f; --ink: #fff; --accent: #ffde59; --on: #06303f; --extra: #ff8fa3; --card: #ffffff26; --line: #ffffff55; --mute: #e5f6fb; --display: "Albert Sans", sans-serif; --body: "Albert Sans", sans-serif; --letters: rise; --reveal: zoom; --r: 28px; --nav: #06303f; --nav-ink: #fff; --hero-bg: transparent; --c1: #0e6f8f; --cl: #b9cdd5; color-scheme: dark;
+  background: linear-gradient(160deg, #0a5b7d, #0d6d84 30%, #0b6c74 55%, #1a5a8c 80%, #3a4f94);
+  .stage { position: relative; height: clamp(340px, 46vw, 570px); }
+  .ball { position: absolute; border-radius: 50%; } .o1 { width: 56%; aspect-ratio: 1; right: 0; top: 0; background: radial-gradient(circle at 32% 28%, #ffe9a0, #ffb53d 55%, #f0763a); } .o2 { width: 40%; aspect-ratio: 1; left: 0; bottom: 4%; background: radial-gradient(circle at 32% 28%, #ffc1cc, #ff6f8a 60%, #c73a63); } .o3 { width: 18%; aspect-ratio: 1; left: 22%; top: 4%; background: radial-gradient(circle at 32% 28%, #c9fff2, #3fd3b6 60%, #14907e); }
+  .pane { position: absolute; padding: 14px; border: 1.5px solid #ffffff90; border-radius: 26px; background: linear-gradient(140deg, #ffffff70, #ffffff2e); backdrop-filter: blur(14px); box-shadow: 0 26px 50px #06303f55; left: 10%; top: 19%; width: 76%; transform: translate(calc(var(--mx) * 12px), calc(var(--my) * 12px)); }
+  .pane .cover { background: none; } .pane .cover svg { width: 100%; margin: 0; }
+  .pane.small { display: flex; justify-content: space-between; left: auto; right: 0; top: auto; bottom: 6%; width: 52%; padding: 18px 24px; font-size: clamp(24px, 3.4vw, 40px); color: #06303f; transform: translate(calc(var(--mx) * -22px), calc(var(--my) * -22px)); }
+  .pane.tag { display: flex; align-items: center; gap: 12px; left: 0; top: 6%; width: auto; padding: 10px 20px 10px 10px; font-weight: 600; color: #06303f; transform: translate(calc(var(--mx) * 28px), calc(var(--my) * 28px)); } .tag b { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #06303f; color: #fff; }
+  .item:not(.objective .item) { border: 1.5px solid #ffffff4d; background: radial-gradient(circle at var(--gx, -300px) var(--gy, -300px), #ffffff45, transparent 240px), linear-gradient(140deg, #ffffff33, #ffffff12); box-shadow: 0 18px 40px #06303f33; }
+  .basicDetails .item { color: #fff; }
+  .cover { --cover: linear-gradient(140deg, #ffde59, #ff9d5c); } .work .item:nth-child(even) .cover { --cover: linear-gradient(140deg, #ffc1cc, #ff6f8a); } .work .item:nth-child(3n) .cover { --cover: linear-gradient(140deg, #c9fff2, #3fd3b6); }
+  @media (prefers-reduced-motion: no-preference) { .ball { animation: float 7s infinite ease-in-out; } .o2 { animation-delay: -3s; } .o3 { animation: float 5s -1s infinite ease-in-out; } }
+}
+
+.glass .copyright { --cp-move: cp-float; --cp-r: var(--r); }
+.glass .objective { --o-bg: #3a2a7d; --o-ink: #ffffff; --o1: #ffde59; --t1: #111111; --o2: #ff8fa3; --t2: #111111; --o3: #8ff0d8; --t3: #111111;  }

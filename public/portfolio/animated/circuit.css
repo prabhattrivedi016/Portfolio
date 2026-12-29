@@ -1,0 +1,19 @@
+.circuit {
+  --bg: #f3f7ee; --ink: #0c2b1c; --accent: #0b6b43; --extra: #e0a526; --hero-bg: #0a5736; --hero-ink: #f4fff2; --display: "Chakra Petch", sans-serif; --body: "Chakra Petch", sans-serif; --bold: 700; --letters: side; --reveal: slide; --r: 12px;
+  .hero { background: radial-gradient(circle, #ffffff1c 2px, transparent 2.5px) 0 0 / 28px 28px, #0a5736; }
+  .cta a:first-child { background: #f0c04a; border-color: #f0c04a; color: #0c2b1c; }
+  .pcb { position: relative; } .pcb svg { width: 100%; height: auto; } .pcb text { fill: #f0c04a; font: 700 84px var(--display); }
+  .trace { fill: none; stroke: #58b385; stroke-width: 7; stroke-linejoin: round; } .pulse { fill: none; stroke: #ffe59a; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 10 110; stroke-dashoffset: 10; }
+  .pin { stroke: #d9dfe0; stroke-width: 7; } .chip { fill: #14201b; stroke: #33463d; stroke-width: 4; } .dot { fill: #58b385; }
+  .pcb > span { position: absolute; display: grid; place-items: center; width: 13.5%; aspect-ratio: 1; margin: -6.75%; border-radius: 14px; background: #14201b; border: 3px solid #f0c04a; color: #fff; } .pcb > span svg { width: 58%; }
+  .work .item { border: 2px solid #0b6b43; background: #fff; } .work .cover { --cover: #0b6b43; } .work .item:nth-child(even) .cover { --cover: #f0c04a; } .work .item:hover { translate: 0 -8px; box-shadow: 0 18px 36px #0b6b4333; }
+  .skills { background: #14201b; color: #f4fff2; } .skills .item { background: #0b6b43; color: #fff; --accent: #ffe59a; } .skills .item:nth-child(even) { background: #f0c04a; color: #0c2b1c; --accent: #0c2b1c; }
+  .experience .item::before, .education .item::before { border-radius: 5px; }
+  .contacts { background: #0a5736; color: #f4fff2; } .contacts .item { background: #fff; color: #0c2b1c; }
+  @media (prefers-reduced-motion: no-preference) { .pulse { animation: pulse 2.6s calc(var(--i) * -0.55s) linear infinite; } .pulse + *, .pcb > span { animation: node 2.6s calc(var(--i) * -0.55s) infinite; } }
+}
+@keyframes pulse { to { stroke-dashoffset: -110; } }
+@keyframes node { 0%, 100% { box-shadow: 0 0 0 0 #ffe59a00; } 90% { box-shadow: 0 0 26px 4px #ffe59acc; } }
+
+.circuit .copyright { --cp-move: cp-pulse; --cp-r: var(--r); --cp-line: 2px dashed currentColor; }
+.circuit .objective { --o-bg: #cfe9b0; --o-ink: #111111; --o1: #0b6b43; --t1: #ffffff; --o2: #e0a526; --t2: #111111; --o3: #0c2b1c; --t3: #ffffff;  }

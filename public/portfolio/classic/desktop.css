@@ -1,0 +1,28 @@
+.desktop {
+  --bg: #008080; --ink: #000; --up: inset -1px -1px #000, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  font-family: Tahoma, Verdana, "Segoe UI", sans-serif;
+  h1, h2, h3, .bar { font-family: "Pixelify Sans", Tahoma, sans-serif; font-weight: 700; }
+  .hero { color: #fff; }
+  .window, .sec { padding: 4px; background: #c3c3c3; color: #000; box-shadow: var(--up); }
+  .window svg { padding: clamp(16px, 4vw, 40px); background: #fff; box-shadow: inset 1px 1px #808080, inset 2px 2px #000; }
+  .bar, h2 { display: flex; align-items: center; margin: 0 0 4px; padding: 5px 10px; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-size: 20px; line-height: 1.3; }
+  .bar::after, h2::after { content: ""; width: 22px; height: 20px; margin-left: auto; background: linear-gradient(45deg, #0000 44%, #000 44% 56%, #0000 56%), linear-gradient(-45deg, #0000 44%, #000 44% 56%, #0000 56%), #c3c3c3; box-shadow: var(--up); }
+  .cta a, .nav a { border: 0; padding: 0 16px; background: #c3c3c3; color: #000; box-shadow: var(--up); font-weight: 700; }
+  .nav { position: sticky; top: 0; z-index: 2; padding-block: 5px; background: #c3c3c3; box-shadow: var(--up); }
+  .nav ul { gap: 5px; }
+  .sections { display: grid; gap: 22px; padding: 28px var(--pad); }
+  .sec { scroll-margin-top: 130px; }
+  .items { --gap: 0; padding: 8px; background: #fff; box-shadow: inset 1px 1px #808080, inset 2px 2px #000; }
+  .item { padding: 14px; }
+  h3 { font-size: 21px; }
+  .tags li { padding: 2px 8px; background: #c3c3c3; box-shadow: var(--up); }
+  .sub { color: #000080; }
+  .links a { color: #0000c0; }
+ 
+  @media (max-width: 639px) { .nav { position: static; } .sec { scroll-margin-top: 8px; } }
+}
+
+.desktop .copyright { --cp-bg: #c3c3c3; --cp-ink: #000; --cp-mark: #000080; --cp-on: #fff; --cp-r: 0px; --cp-move: cp-pulse; --cp-shadow: var(--up); }
+.desktop { --name: 7.6cqi; }
+.desktop .objective { --o-bg: #b8d8b8; --o-ink: #111111; --o1: #000080; --t1: #ffffff; --o2: #c3c3c3; --t2: #111111; --o3: #ffff9e; --t3: #111111; --o-r: 0px; --o-shadow: var(--up); }
+.desktop #objective .items { background: none; }

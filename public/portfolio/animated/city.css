@@ -1,0 +1,25 @@
+.city {
+  --bg: #fff5ee; --ink: #2a1740; --accent: #f0533f; --on: #22102f; --extra: #ffc845; --hero-bg: #ff9d76; --hero-ink: #fff; --display: Urbanist, sans-serif; --body: Urbanist, sans-serif; --letters: rise; --reveal: up; --r: 18px; --nav: #22123a; --nav-ink: #fff;
+  font-size: 18px;
+  .hero { align-items: start; min-height: min(100vh, 940px); background: linear-gradient(#37205f, #7c3a80 38%, #e8637a 64%, #ffb27a 84%); }
+  .moon { position: absolute; right: 14%; top: 12%; width: clamp(90px, 12vw, 170px); aspect-ratio: 1; border-radius: 50%; background: #ffe9c4; box-shadow: 0 0 70px #ffe9c488; transform: translate(calc(var(--mx) * -12px), calc(var(--my) * -12px)); }
+  .skyline { position: absolute; left: -3%; bottom: 40px; width: 106% !important; height: 46% !important; fill: #a1477f; transform: translateX(calc(var(--mx) * -8px)); }
+  .l1 { fill: #5f2c6d; transform: translateX(calc(var(--mx) * -18px)); } .l2 { fill: #22123a; transform: translateX(calc(var(--mx) * -32px)); }
+  .window { fill: #ffc845; opacity: 0.85; }
+  .road { position: absolute; inset: auto 0 0; height: 46px; background: linear-gradient(#0000 20px, #ffffff55 20px 23px, #0000 23px), #170b28; }
+  .road i { position: absolute; top: 5px; width: 74px; height: 6px; border-radius: 9px; background: linear-gradient(90deg, transparent, #ffe9a8); left: calc(var(--i) * 20%); } .road i:nth-child(even) { top: 32px; background: linear-gradient(-90deg, transparent, #ff4a4a); }
+  .work .cover { --cover: #7c3a80; } .work .item:nth-child(even) .cover { --cover: #f0533f; } .work .item { box-shadow: 0 16px 34px #2a174022; }
+  .skills { background: linear-gradient(#37205f, #7c3a80); color: #fff; } .skills .item { color: #2a1740; } .skills .item:hover { box-shadow: 0 0 50px #ffc845aa; background: #ffc845; }
+  .contacts { background: #ffd9c2; }
+  @media (max-width: 679px) { .moon { display: none; } .skyline { height: 34% !important; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .window { animation: blink 7s calc(var(--i) * -0.9s) infinite steps(1); } .road i { animation: drive 7s calc(var(--i) * -2.3s) linear infinite; } .road i:nth-child(even) { animation-direction: reverse; animation-duration: 9s; }
+  }
+}
+@keyframes blink { 0%, 100% { opacity: 0.95; } 42% { opacity: 0.2; } 66% { opacity: 0.95; } }
+@keyframes drive { from { left: -10%; } to { left: 105%; } }
+/* Card behind the text, so it stays readable over the scenery */
+.city .intro { padding: clamp(16px, 2.6vw, 36px); background: #2b1850f2; border-radius: 20px; }
+
+.city .copyright { --cp-move: cp-float; --cp-r: var(--r); }
+.city .objective { --o-bg: #cfc4f5; --o-ink: #111111; --o1: #f0533f; --t1: #111111; --o2: #22123a; --t2: #ffffff; --o3: #ffc845; --t3: #111111;  }

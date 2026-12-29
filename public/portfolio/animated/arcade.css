@@ -1,0 +1,33 @@
+.arcade {
+  --bg: #fff8e1; --ink: #1a1c2c; --accent: #e8332a; --extra: #ffd21f; --card: #fff; --hero-bg: #5cc8ff; --display: Silkscreen, monospace; --body: "Pixelify Sans", sans-serif; --bold: 700; --letters: fall; --reveal: up; --r: 0px;
+  font-size: 19px;
+  h1 { font-size: clamp(34px, 4.4vw, 68px); letter-spacing: -0.05em; color: #fff; text-shadow: 4px 4px 0 #1a1c2c, 8px 8px 0 #1b49c9; } h2 { font-size: clamp(30px, 4.8vw, 60px); letter-spacing: -0.04em; } h3 { font-size: clamp(18px, 1.7vw, 22px); letter-spacing: -0.04em; }
+  .hero { align-items: start; min-height: min(100vh, 920px); }
+  .role { margin-top: 26px; }
+  .cta a, .item:not(.objective .item) { border: 4px solid #1a1c2c; box-shadow: 6px 6px 0 #1a1c2c; } .cta a:not(:first-child) { background: #ffd21f; } .cta a:hover { translate: 4px 4px; box-shadow: 2px 2px 0 #1a1c2c; }
+  .cloud { position: absolute; width: clamp(110px, 14vw, 200px) !important; fill: #fff; top: calc(9% + var(--i) * 13%); left: calc(46% + var(--i) * 18%); }
+  .hills { position: absolute; bottom: 90px; height: 26% !important; fill: #3aa35a; }
+  .ground { position: absolute; inset: auto 0 0; height: 92px; border-top: 16px solid #6fd44b; background: linear-gradient(#1a1c2c33 4px, transparent 4px) 0 0 / 100% 38px, linear-gradient(90deg, #1a1c2c33 4px, transparent 4px) 0 0 / 48px 100%, #c4703a; }
+  .coins { position: absolute; bottom: 196px; left: 0; display: flex; gap: 90px; width: max-content; padding-right: 90px; }
+  .coins span { display: grid; place-items: center; width: 60px; height: 60px; background: #ffd21f; border: 5px solid #1a1c2c; box-shadow: inset -5px -5px 0 #e09a10, inset 5px 5px 0 #fff3a8; color: #1a1c2c; font-size: 30px; }
+  .hero-man { position: absolute; width: clamp(72px, 7vw, 104px) !important; bottom: 92px; left: 62%; }
+  .nav a[data-on] { background: #ffd21f; color: #1a1c2c; }
+  .work .cover { --cover: #1b49c9; } .work .item:nth-child(even) .cover { --cover: #6fd44b; } .work .item:nth-child(3n) .cover { --cover: #ffd21f; } .work .item:hover { translate: 6px 6px; box-shadow: 0 0 0 #1a1c2c; }
+  .skills { background: #1b49c9; color: #fff; } .skills .item { color: #1a1c2c; } .skills .item:hover { background: #ffd21f; }
+  .contacts { background: #6fd44b; }
+  @media (max-width: 679px) { .hero { padding-bottom: 340px; } .cloud { display: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .cloud { animation: drift 26s calc(var(--i) * -9s) linear infinite; } .coins { animation: march 26s linear infinite; } .ground { animation: ground 0.62s linear infinite; }
+    .hero-man { animation: jump 1.625s infinite cubic-bezier(0.3, 0, 0.5, 1); } .leg.a { animation: step 0.3s infinite steps(1); } .leg.b { animation: step 0.3s -0.15s infinite steps(1); }
+  }
+}
+@keyframes drift { from { left: 108%; } 85% { opacity: 1; } to { left: 46%; opacity: 0; } }
+@keyframes ground { to { background-position: 0 0, -48px 0, 0 0; } }
+@keyframes jump { 0%, 45%, 100% { transform: none; } 72% { transform: translateY(-52px); } }
+@keyframes step { 50% { transform: translateY(-1.4px); } }
+/* Card behind the text, so it stays readable over the scenery */
+.arcade .intro { padding: clamp(16px, 2.6vw, 36px); background: #a9dcff; border: 4px solid #1a1c2c; box-shadow: 8px 8px 0 #1a1c2c; }
+
+.arcade .copyright { --cp-move: cp-float; --cp-r: 0px; --cp-border: 4px solid #1a1c2c; --cp-shadow: 8px 8px 0 #1b49c9; }
+.arcade { --name: 5.4cqi; --name-width: 12em; }
+.arcade .objective { --o-bg: #8fe0a0; --o-ink: #111111; --o1: #d92a22; --t1: #ffffff; --o2: #ffd21f; --t2: #111111; --o3: #1b49c9; --t3: #ffffff; --o-border: 4px solid #1a1c2c; --o-shadow: 6px 6px 0 #1a1c2c; }

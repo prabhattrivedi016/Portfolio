@@ -1,0 +1,29 @@
+.editor {
+  --bg: #fbfbfd; --ink: #24292f;
+  font-family: "Fira Sans", sans-serif;
+  h1, h2, h3 { font-weight: 600; }
+  h2, h3, .tags, .bar, .nav, .code { font-family: "Fira Code", monospace; }
+  .code { border: 1px solid #c9ced6; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 16px 34px #24292f1f; font-size: clamp(13px, 1.5vw, 16px); }
+  .bar { padding: 9px 16px; background: #e8ebf0; border-bottom: 1px solid #c9ced6; font-size: 14px; }
+  .code ol { padding: 14px 12px 14px 0; counter-reset: line; }
+  .code li { padding-left: 52px; text-indent: 0; position: relative; }
+  .code li::before { counter-increment: line; content: counter(line); position: absolute; left: 0; width: 34px; text-align: right; color: #6b7280; }
+  .code b { color: #a1159c; } .code i { color: #0a6b3d; }
+  .cta a { border: 0; border-radius: 6px; background: #0a5fc2; color: #fff; }
+  .nav { background: #e8ebf0; border-block: 1px solid #c9ced6; font-size: 14px; }
+  .nav ul { gap: 0; }
+  .nav a { padding: 0 16px; border-right: 1px solid #c9ced6; }
+  .nav li:first-child a { background: #fbfbfd; box-shadow: inset 0 3px #0a5fc2; }
+  .sec + .sec { border-top: 1px solid #dfe3e8; }
+  h2 { font-size: 22px; color: #a1159c; }
+  h2::after { content: " = ["; color: #24292f; }
+  .items::after { content: "];"; grid-column: 1 / -1; font: 600 22px "Fira Code", monospace; }
+  .item { padding: 16px; border: 1px solid #dfe3e8; border-radius: 8px; background: #fff; }
+  h3 { font-size: 17px; color: #0a5fc2; }
+  .tags { gap: 2px 12px; color: #0a6b3d; }
+  .tags li::before, .tags li::after { content: '"'; }
+ 
+}
+
+.editor .copyright { --cp-bg: #24292f; --cp-ink: #fff; --cp-mark: #0a5fc2; --cp-on: #fff; --cp-r: 8px; --cp-move: cp-flip; }
+.editor .objective { --o-bg: #dff3e4; --o-ink: #111111; --o1: #0a5fc2; --t1: #ffffff; --o2: #24292f; --t2: #ffffff; --o3: #ffd866; --t3: #111111;  }
