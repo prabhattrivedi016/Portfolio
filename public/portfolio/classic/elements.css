@@ -14,10 +14,8 @@
   .items { --gap: 14px; }
   .item { position: relative; padding: 16px 16px 16px 88px; min-height: 88px; border-radius: 8px; border: 2px solid var(--c); }
   .item::before { content: attr(data-symbol); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 4px 0 6px; background: var(--c); font-size: 28px; font-weight: 700; }
-  h3 { font-size: 18px; }
+  h3 { font-size: 16px; }
   .tags li { padding: 2px 9px; border-radius: 4px; background: color-mix(in srgb, var(--c) 45%, #fff); }
-  .skills .item { padding: 84px 14px 14px; }
-  @media (max-width: 899px) { .work { --cols: 1; } }
  
 }
 

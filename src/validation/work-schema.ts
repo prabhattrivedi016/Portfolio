@@ -9,6 +9,17 @@ const optionalLink = optionalText(300).regex(
   "Start the link with https://",
 );
 
+export const MAX_WORK_IMAGES = 5;
+
+/** Address of a saved picture, or a new JPEG made by ImagesField */
+const image = z
+  .string()
+  .max(1_000_000, "An image is too large")
+  .regex(
+    /^(\/api\/work-image\?work=\d+&image=[\da-f]{12}|data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2})$/,
+    "Choose another image",
+  );
+
 /** Fields the user types in the form */
 export const workSchema = z.object({
   projectName: optionalText(100).min(1, "Project name is required"),
@@ -17,6 +28,7 @@ export const workSchema = z.object({
   liveUrl: optionalLink,
   codeUrl: optionalLink,
   description: optionalText(1000),
+  images: z.array(image).max(MAX_WORK_IMAGES, `Add ${MAX_WORK_IMAGES} images or fewer`),
   sequence,
 });
 

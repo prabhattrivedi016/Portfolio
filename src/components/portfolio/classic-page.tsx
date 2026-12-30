@@ -1,10 +1,12 @@
 import type { CSSProperties } from "react";
 import { Art } from "@/components/portfolio/classic-art";
 import { Copyright } from "@/components/portfolio/copyright";
+import { TopicIcon } from "@/components/portfolio/icons";
 import { IntroContacts } from "@/components/portfolio/intro-contacts";
 import { ItemList } from "@/components/portfolio/item-list";
+import { ProjectImages } from "@/components/portfolio/project-images";
 import { UserPhoto } from "@/components/ui/user-photo";
-import { designs, type ClassicDesignId } from "@/config/portfolio";
+import { designs, stylesVersion, type ClassicDesignId } from "@/config/portfolio";
 import type { Portfolio, PortfolioItem } from "@/types/portfolio";
 
 /** Position, for designs that colour or number by it */
@@ -13,6 +15,12 @@ const position = (index: number) => ({ "--i": index }) as CSSProperties;
 function Item({ item, index }: { item: PortfolioItem; index: number }) {
   return (
     <li className="item" style={position(index)} data-symbol={item.title.slice(0, 2)}>
+      {!!item.images?.length && <ProjectImages images={item.images} title={item.title} />}
+      {item.group && (
+        <span className="icon">
+          <TopicIcon name={item.title} group={item.group} />
+        </span>
+      )}
       <div className="head">
         <h3>{item.title}</h3>
         {item.when && <p className="when">{item.when}</p>}
@@ -54,9 +62,16 @@ export function ClassicPage({ data, design }: { data: Portfolio; design: Classic
         "/portfolio/copyright.css",
         "/portfolio/objective.css",
         "/portfolio/skills.css",
+        "/portfolio/images.css",
+        "/portfolio/projects.css",
         `/portfolio/classic/${design}.css`,
       ].map((href) => (
-        <link key={href} rel="stylesheet" href={href} precedence="default" />
+        <link
+          key={href}
+          rel="stylesheet"
+          href={href.startsWith("/") ? `${href}?v=${stylesVersion}` : href}
+          precedence="default"
+        />
       ))}
 
       <header className="hero">

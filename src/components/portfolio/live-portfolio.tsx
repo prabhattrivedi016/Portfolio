@@ -4,6 +4,7 @@ import { AnimatedPage } from "@/components/portfolio/animated-page";
 import { AutoRefresh } from "@/components/portfolio/auto-refresh";
 import { ClassicPage } from "@/components/portfolio/classic-page";
 import { MotionEffects } from "@/components/portfolio/motion-effects";
+import { PortfolioActions } from "@/components/portfolio/portfolio-actions";
 import { isAnimated, portfolioUserId, type DesignId } from "@/config/portfolio";
 import { getPortfolio, getSelectedDesign } from "@/services/portfolio-service";
 
@@ -22,6 +23,7 @@ async function Content({ design }: { design?: DesignId }) {
       ) : (
         <ClassicPage data={data} design={shown} />
       )}
+      <PortfolioActions />
     </Fragment>
   );
 }

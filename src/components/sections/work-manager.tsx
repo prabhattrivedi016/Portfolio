@@ -6,11 +6,12 @@ import { WorkForm } from "@/components/forms/work-form";
 import { PageHeader } from "@/components/layout/page-header";
 import Button from "@/components/ui/button";
 import { Drawer } from "@/components/ui/drawer";
+import { ImagesField } from "@/components/ui/images-field";
 import { RecordDetails } from "@/components/ui/record-details";
 import { RecordTable } from "@/components/ui/record-table";
 import { useRecordManager } from "@/hooks/use-record-manager";
 import type { Work } from "@/types/work";
-import type { WorkValues } from "@/validation/work-schema";
+import { MAX_WORK_IMAGES, type WorkValues } from "@/validation/work-schema";
 
 interface WorkManagerProps {
   title: string;
@@ -74,6 +75,10 @@ export function WorkManager({ title, initialProjects }: WorkManagerProps) {
             columns={[
               { heading: "Role", getText: (item) => item.role },
               { heading: "Technologies", getText: (item) => item.technologies },
+              {
+                heading: "Images",
+                getText: (item) => `${item.images.length} of ${MAX_WORK_IMAGES} images`,
+              },
             ]}
             selectedId={selected?.id}
             onSelect={(id) => openPanel({ mode: "view", id })}
@@ -103,20 +108,29 @@ export function WorkManager({ title, initialProjects }: WorkManagerProps) {
               onCancel={closePanel}
             />
           ) : selected ? (
-            <RecordDetails
-              title={selected.projectName}
-              fields={[
-                ["Role", selected.role],
-                ["Technologies", selected.technologies],
-                ["Live link", selected.liveUrl],
-                ["Code link", selected.codeUrl],
-                ["Description", selected.description],
-              ]}
-              record={selected}
-              editLabel="Edit This Project"
-              onToggle={() => toggleActive(selected)}
-              onEdit={() => openPanel({ mode: "edit", id: selected.id })}
-            />
+            <>
+              <div className="mb-4 border-b border-slate-200 pb-4">
+                <ImagesField
+                  key={`${selected.id} ${selected.images}`}
+                  defaultValue={selected.images}
+                  onChange={(images) => manager.saveChange(selected, { images })}
+                />
+              </div>
+              <RecordDetails
+                title={selected.projectName}
+                fields={[
+                  ["Role", selected.role],
+                  ["Technologies", selected.technologies],
+                  ["Live link", selected.liveUrl],
+                  ["Code link", selected.codeUrl],
+                  ["Description", selected.description],
+                ]}
+                record={selected}
+                editLabel="Edit This Project"
+                onToggle={() => toggleActive(selected)}
+                onEdit={() => openPanel({ mode: "edit", id: selected.id })}
+              />
+            </>
           ) : (
             <p className="text-slate-600">Add a project to see its details here.</p>
           )}

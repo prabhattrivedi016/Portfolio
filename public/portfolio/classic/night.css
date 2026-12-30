@@ -4,7 +4,7 @@
   h1, h2 { font-family: Marcellus, serif; font-weight: 400; }
   h1 { font-size: clamp(42px, 7vw, 84px); }
   h3 { font-weight: 700; }
-  .hero { position: relative; isolation: isolate; display: block; min-height: min(86vh, 700px); padding-top: clamp(48px, 8vw, 110px); }
+  .hero { position: relative; isolation: isolate; display: block; min-height: min(64vh, 520px); padding-top: clamp(28px, 4vw, 56px); }
   .art { position: absolute; inset: 0; z-index: -1; max-width: none; }
   .art svg { height: 100%; }
   .intro { max-width: 620px; text-shadow: 0 1px 12px #14163f; }
@@ -17,9 +17,7 @@
   .item { padding-top: 16px; border-top: 1px solid #8d82d1; }
   .sub, .when { color: #fbe9b8; }
   .tags { gap: 2px 14px; color: #c9c0ff; }
-  .skills .item { align-items: center; text-align: center; border: 0; }
-  .skills .head { justify-content: center; }
-  .skills .item::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #fbf3dc; box-shadow: 0 0 16px 5px #fbf3dc88; margin-bottom: 6px; }
+  .skills .item { border: 0; }
   .links a { color: #fbe9b8; }
  
 }

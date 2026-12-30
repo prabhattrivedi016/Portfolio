@@ -1,6 +1,6 @@
 .papercut {
   --bg: #fff; --ink: #143642; --accent: #f26849; --on: #2b0c04; --extra: #f9c846; --card: #e3f4f1; --hero-bg: #9fdfe0; --display: "Baloo 2", sans-serif; --body: Mulish, sans-serif; --letters: rise; --reveal: up; --r: 26px; --nav: #143642; --nav-ink: #fff; --accent-text: #bd3b1e;
-  .hero { align-items: start; min-height: min(100vh, 940px); }
+  .hero { align-items: start; min-height: min(84vh, 740px); }
   .rays { position: absolute; width: clamp(230px, 34vw, 480px) !important; right: 4%; top: 2%; fill: #f9c846; } .rays circle { fill: #ffe28a; }
   .cloud { position: absolute; width: clamp(110px, 16vw, 230px) !important; top: calc(6% + var(--i) * 11%); fill: #fff; left: calc(40% + var(--i) * 15%); }
   .balloon { position: absolute; width: clamp(66px, 9vw, 130px) !important; right: calc(30% - var(--i) * 20%); top: calc(18% + var(--i) * 16%); } .p1 { fill: #f26849; } .p2 { fill: #ffe28a; } .p3 { stroke: #143642; stroke-width: 2; } .p4 { fill: #8c4a2f; } .balloon:nth-of-type(odd) .p1 { fill: #7a4fc4; }

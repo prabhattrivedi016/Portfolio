@@ -7,9 +7,9 @@
   .beam { position: absolute; top: -12%; left: 50%; width: 80vmax; height: 130%; margin-left: -40vmax; transform-origin: 50% 0; background: linear-gradient(#fff6d870, #fff6d818 70%, transparent); clip-path: polygon(48.5% 0, 51.5% 0, 70% 100%, 30% 100%); rotate: -16deg; }
   .beam.two { rotate: 18deg; }
   .floor { position: absolute; left: 15%; right: 15%; bottom: -13%; height: 30%; border-radius: 50%; background: radial-gradient(#ffe9b0cc, transparent 68%); }
-  h2 { font-size: clamp(56px, 11vw, 160px); text-transform: uppercase; }
+  h2 { font-size: clamp(28px, 3.2vw, 46px); text-transform: uppercase; }
   .work .item { background: #1a0b0e; color: #fff; padding: 18px; } .work .cover { --cover: #c4122f; } .work .item:nth-child(even) { background: #c4122f; } .work .item:nth-child(even) .cover { --cover: #1a0b0e; } .work .item:nth-child(3n) { background: #f2c14e; color: #1a0b0e; }
-  .skills { background: #1a0b0e; color: #fff; --line: #ffffff40; } .skills .icon { color: #f2c14e; }
+  .skills { background: #1a0b0e; color: #fff; } .skills .item { background: #ffffff1a; color: #fff; } .skills .icon { color: #f2c14e; }
 
   .contacts .item { background: #fff; }
   @media (prefers-reduced-motion: no-preference) { .beam { animation: sway 8s infinite ease-in-out; } .beam.two { animation-direction: reverse; animation-duration: 10s; } }

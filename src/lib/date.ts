@@ -46,8 +46,3 @@ export function formatMonth(month: string) {
     timeZone: "UTC",
   }).format(new Date(month));
 }
-
-/** Whole minutes from now until the given time (in seconds since 1970). */
-export function minutesUntil(epochSeconds: number) {
-  return Math.max(0, Math.floor((epochSeconds * 1000 - Date.now()) / 60_000));
-}

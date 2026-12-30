@@ -7,7 +7,7 @@
   .cta a:not(:first-child) { background: #fff; }
   .work .item { border: 2px solid #2a2af0; background: #fff; } .work .item:hover { background: #2a2af0; color: #fff; translate: 0 -8px; box-shadow: 0 26px 50px #2a2af055; }
   .work .item:hover .cover { --cover: #ff5c8a; }
-  .skills { background: #2a2af0; color: #fff; } .skills .icon { color: #fff; } .skills .item { --line: #ffffff66; }
+  .skills { background: #2a2af0; color: #fff; } .skills .item { background: #ffffff1f; color: #fff; }
   .experience .item::before, .education .item::before { box-shadow: 0 0 0 8px #2a2af022; }
   @media (prefers-reduced-motion: no-preference) { .experience .item::before, .education .item::before { animation: ping 2.2s infinite; } }
 }

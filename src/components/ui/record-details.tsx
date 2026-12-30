@@ -8,7 +8,8 @@ interface RecordDetailsProps {
   record: {
     active: boolean;
     visible?: boolean;
-    sequence: number;
+    /** Left out for records without an order */
+    sequence?: number;
     createdBy: string;
     createdOn: string;
     modifiedBy: string;
@@ -47,7 +48,11 @@ export function RecordDetails({
     <>
       <dl className="space-y-2.5">
         <Fields
-          fields={[...fields, ["Sequence", String(record.sequence)]]}
+          fields={
+            record.sequence === undefined
+              ? fields
+              : [...fields, ["Sequence", String(record.sequence)]]
+          }
         />
         {onToggleVisible && (
           <div>

@@ -15,11 +15,13 @@
   .nav a { padding: 0 16px; border-right: 1px solid #c9ced6; }
   .nav li:first-child a { background: #fbfbfd; box-shadow: inset 0 3px #0a5fc2; }
   .sec + .sec { border-top: 1px solid #dfe3e8; }
-  h2 { font-size: 22px; color: #a1159c; }
+  h2 { font-size: 20px; color: #a1159c; }
   h2::after { content: " = ["; color: #24292f; }
-  .items::after { content: "];"; grid-column: 1 / -1; font: 600 22px "Fira Code", monospace; }
+  .items::after { content: "];"; grid-column: 1 / -1; font: 600 20px "Fira Code", monospace; }
+  .work .items { position: relative; margin-bottom: 32px; } .work .items::after { position: absolute; top: 100%; }
+  .skills .items::after { content: none; } .skills .groups > div::after { content: "];"; display: block; margin-top: 6px; font: 600 20px "Fira Code", monospace; }
   .item { padding: 16px; border: 1px solid #dfe3e8; border-radius: 8px; background: #fff; }
-  h3 { font-size: 17px; color: #0a5fc2; }
+  h3 { font-size: 15px; color: #0a5fc2; }
   .tags { gap: 2px 12px; color: #0a6b3d; }
   .tags li::before, .tags li::after { content: '"'; }
  

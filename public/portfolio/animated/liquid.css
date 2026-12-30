@@ -1,13 +1,13 @@
 .liquid {
   --bg: #fff; --ink: #2b0a1f; --accent: #e6246b; --extra: #ff9a3d; --card: #ffeaf1; --hero-bg: #ffdbe7; --display: Gabarito, sans-serif; --body: Gabarito, sans-serif; --letters: grow-in; --reveal: zoom; --r: 34px;
-  font-size: 18px;
+  font-size: 15px;
   h1 { font-size: clamp(46px, 5.6vw, 92px); line-height: 0.94; }
   .lab { position: relative; aspect-ratio: 1; width: 100%; max-width: 600px; margin: auto; }
   .blob { position: absolute; border-radius: 42% 58% 63% 37% / 45% 40% 60% 55%; }
   .b1 { inset: 0; background: #ffb3cd; } .b2 { inset: 9%; background: linear-gradient(140deg, #ff9a3d, #ff5d7e); }
   .b3 { inset: 20%; display: grid; place-items: center; background: linear-gradient(140deg, #f03a7f, #b3125f); color: #fff; font: 800 clamp(80px, 13vw, 190px) var(--display); box-shadow: inset 18px 18px 40px #ffffff40, inset -18px -22px 46px #7a0a4055; }
   .drop { position: absolute; display: grid; place-items: center; width: 15%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #fff, #ffe3ec); color: #b3125f; font-size: clamp(22px, 3vw, 40px); box-shadow: 0 12px 24px #b3125f33; left: calc(43% + 45% * cos(var(--i) * 60deg)); top: calc(43% + 45% * sin(var(--i) * 60deg)); }
-  .work .item { background: none; padding: 0; } .work .cover { --cover: linear-gradient(140deg, #ff9a3d, #ff5d7e); border-radius: 44% 56% 48% 52% / 22% 20% 24% 26%; transition: border-radius 0.8s; } .work .item:nth-child(even) .cover { --cover: linear-gradient(140deg, #f03a7f, #b3125f); } .work .item:hover .cover { border-radius: 34px; }
+  .work .cover { --cover: linear-gradient(140deg, #ff9a3d, #ff5d7e); border-radius: 44% 56% 48% 52% / 22% 20% 24% 26%; transition: border-radius 0.8s; } .work .item:nth-child(even) .cover { --cover: linear-gradient(140deg, #f03a7f, #b3125f); } .work .item:hover .cover { border-radius: 34px; }
   .skills { background: #b3125f; color: #fff; } .skills .item { color: #2b0a1f; background: #fff; }
   .education .item:nth-child(even), .contacts .item:nth-child(even) { background: #ffe7d1; }
   @media (prefers-reduced-motion: no-preference) { .blob { animation: morph 11s infinite ease-in-out; } .b2 { animation-duration: 8s; animation-direction: reverse; } .b3 { animation-duration: 13s; } .drop { animation: float 4.4s calc(var(--i) * -0.8s) infinite ease-in-out; } }

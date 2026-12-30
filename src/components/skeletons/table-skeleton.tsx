@@ -55,6 +55,10 @@ export const ContactsSkeleton = () => (
   />
 );
 
+export const UsersSkeleton = () => (
+  <TableSkeleton columns={4} drawerFields={13} />
+);
+
 export const EducationSkeleton = () => (
   <TableSkeleton columns={5} drawerFields={9} />
 );
@@ -64,7 +68,7 @@ export const ExperienceSkeleton = () => (
 );
 
 export const WorkSkeleton = () => (
-  <TableSkeleton columns={4} drawerFields={10} />
+  <TableSkeleton columns={5} drawerFields={10} />
 );
 
 export const ObjectiveSkeleton = () => (

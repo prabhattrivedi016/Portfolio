@@ -3,14 +3,14 @@
   font-family: "Inter Tight", sans-serif;
   h1, h2, h3 { font-weight: 800; }
   h1 { font-size: clamp(44px, 8.6vw, 112px); line-height: 0.92; letter-spacing: -0.03em; }
-  .hero { background: #e30613; color: #fff; align-items: end; padding-block: clamp(20px, 3vw, 40px); }
+  .hero { background: #e30613; color: #fff; align-items: start; padding-block: clamp(20px, 2.6vw, 36px); }
   .role { font-weight: 600; }
   .cta a { border: 0; background: #111; color: #fff; }
   .nav { background: #111; color: #fff; }
   .sec { border-bottom: 2px solid #111; }
   .items { --gap: 28px 32px; }
   .item { padding-top: 12px; border-top: 6px solid #111; }
-  h3 { font-size: 22px; }
+  h3 { font-size: 18px; }
   .sub, .when, .note { font-weight: 600; }
   .tags { gap: 0 14px; font-weight: 600; color: #b8000d; }
   .skills { background: #111; color: #fff; }

@@ -7,6 +7,8 @@ export interface Work {
   liveUrl: string;
   codeUrl: string;
   description: string;
+  /** Addresses of the pictures, 5 at most */
+  images: string[];
   active: boolean;
   /** Position in the list, from 1 */
   sequence: number;
@@ -26,6 +28,8 @@ export interface WorkRow {
   liveUrl: string;
   codeUrl: string;
   description: string;
+  /** Separated by commas; null when there are none */
+  imageIds: string | null;
   isActive: boolean;
   sequence: number;
   createdBy: string;

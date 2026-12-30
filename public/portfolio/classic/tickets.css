@@ -12,10 +12,11 @@
   .nav { background: #10253c; color: #fff; }
   .item { position: relative; padding: 20px 28px 20px 24px; border-radius: 14px; background: #fff; }
   .items > .item { mask: radial-gradient(circle 10px at right 0 top 50%, #0000 98%, #000) , linear-gradient(#000 0 0); mask-composite: intersect; }
+  .skills .items > .item { mask: none; }
   .item::after { content: ""; position: absolute; right: 18px; top: 12px; bottom: 12px; border-right: 2px dashed #9fb8cc; }
-  .item > * { padding-right: 12px; }
+  .item:not(.skills .item) > * { padding-right: 12px; }
   .work .item, .experience .item, .education .item { border-top: 12px solid #d8232f; }
-  h3 { font-size: 25px; line-height: 1.1; }
+  h3 { font-size: 19px; line-height: 1.1; }
   .when { font-weight: 600; }
   .tags li { padding: 2px 8px; border-radius: 4px; background: #e2eef7; }
  

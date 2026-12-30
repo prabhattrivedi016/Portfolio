@@ -8,7 +8,7 @@
   .board p { display: grid; grid-template-columns: repeat(23, minmax(0, 1fr)); gap: 0.35cqw; margin: 0.35cqw 0; } .board span { display: grid; place-items: center; aspect-ratio: 1 / 1.34; border-radius: 0.5cqw; background: linear-gradient(#333 48%, #0a0a0a 48% 52%, #262626 52%); color: #fff; font: 500 3.5cqw/1 var(--display); text-transform: uppercase; } .board span:nth-last-child(-n + 2) { color: #d9f04a; }
   .cta a:first-child { background: #141414; border-color: #141414; color: #fff; }
   .work .item { background: #141414; color: #fff; padding: 20px; } .work .item:nth-child(even) { background: #d9f04a; color: #141414; } .work .item:nth-child(even) .cover { --cover: #141414; } .work .item:nth-child(3n) { background: #ff6f3c; color: #141414; }
-  .skills { background: #141414; color: #fff; --line: #ffffff40; } .contacts { background: #d9f04a; } .contacts .item { background: #fff; } .contacts .icon { background: #141414; color: #d9f04a; }
+  .skills { background: #141414; color: #fff; } .skills .item { background: #ffffff1a; color: #fff; } .contacts { background: #d9f04a; } .contacts .item { background: #fff; } .contacts .icon { background: #141414; color: #d9f04a; }
   .contacts .item:hover .icon { rotate: x 360deg; }
   @media (prefers-reduced-motion: no-preference) { .board span { animation: flap 9s calc(var(--i) * 36ms) infinite both; } }
 }

@@ -126,6 +126,7 @@ export async function getPortfolio(userId: number): Promise<Portfolio> {
       sub: row.role,
       text: row.description,
       tags: row.technologies.split(",").map((tag) => tag.trim()).filter(Boolean),
+      images: row.images,
       links: [...link("Open project", row.liveUrl), ...link("View code", row.codeUrl)],
     })),
     experience: active(experience).map((row) => ({

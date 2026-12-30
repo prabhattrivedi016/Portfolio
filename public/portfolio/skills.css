@@ -1,30 +1,30 @@
 /*
- * Skills section of every design: one panel for each group, two in a row and equally tall.
- * All skills in the panels have the same width.
+ * Skills section of every design: one row for each group, in the saved order, with the name
+ * on the left and small tiles beside it. Colours come from the design.
+ * --n: tiles in a line, set in item-list.tsx    --tile, --wide: smallest and largest width of a tile
  */
-.groups { --cols: 2; display: grid; gap: clamp(16px, 2vw, 28px); }
-.groups > div { padding: clamp(16px, 2vw, 28px); border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: min(var(--r, 12px), 28px); background: color-mix(in srgb, currentColor 5%, transparent); }
-.groups .group { margin: 0 0 16px; font-family: var(--display, inherit); font-size: clamp(20px, 2.2vw, 28px); font-weight: var(--bold, 700); line-height: 1.2; }
-.s-pills .groups .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 14px; }
-.s-pills .groups .item { padding-right: 16px; }
-.s-pills .groups h3 { font-size: 20px; }
-.s-list .groups { --cols: 1; }
-@media (min-width: 800px) {
-  .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .groups > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.groups { --tile: 96px; --name: 124px; --wide: 126px; container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.groups > div { padding: 10px 12px; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: min(var(--r, 12px), 24px); background: color-mix(in srgb, currentColor 5%, transparent); }
+.groups .group { margin: 0 0 8px; font-family: var(--display, inherit); font-size: clamp(16px, 1.4vw, 19px); font-weight: var(--bold, 700); line-height: 1.2; }
+.sec.skills .items { --gap: 8px; width: 100%; display: flex; flex-wrap: wrap; gap: var(--gap); }
+.sec.skills .item { flex: 1 1 max(var(--tile), (100% - (var(--n) - 1) * var(--gap)) / var(--n) - 0.1px); max-width: var(--wide); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 72px; margin: 0; padding: 7px 4px; text-align: center; }
+.sec.skills .item::before, .sec.skills .item::after, .sec.skills .items::before { content: none; }
+.sec.skills .icon { display: block; font-size: 24px; line-height: 1; }
+.sec.skills .icon svg { display: block; width: 1em; height: 1em; }
+.sec.skills .head { justify-content: center; }
+.sec.skills h3 { font-size: 14px; line-height: 1.25; }
+.sec.skills .note, .sec.skills .text { margin: 1px 0 0; font-size: 12.5px; line-height: 1.3; }
+:where(.skills) .item { border-radius: min(var(--r, 8px), 16px); }
+:where(.pc .skills) .item { background: color-mix(in srgb, currentColor 8%, transparent); }
+:where(.pf .skills) .item:hover { translate: 0 -5px; }
+:where(.pf .skills) .icon { transition: rotate 0.4s, scale 0.4s; }
+:where(.pf .skills) .item:hover .icon { scale: 1.15; }
+/* Wide letters */
+:is(.arcade, .cube, .kinetic) .groups { --tile: 128px; --name: 160px; --wide: 150px; }
+@container (min-width: 700px) {
+  .groups > div { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); align-items: center; gap: 0 12px; }
+  .groups .group { margin: 0; }
 }
-/* Phones: one skill in a row where two would split long names */
-@media (max-width: 519px) {
-  .s-tiles .groups, .tickets .groups { --cols: 1; }
-  .s-tiles .groups .items { gap: 12px; }
-  .s-tiles .groups .item { flex-direction: row; justify-content: start; align-items: center; gap: 16px; min-height: 0; padding: 14px; }
-}
-@media (max-width: 999px) { .arcade .groups { --cols: 1; } }
-/* Designs with a narrow column, their own frames, or with a line beside the list */
-.kanban .groups { grid-template-columns: 1fr; }
-.kanban .groups > div:last-child:nth-child(odd) { grid-column: auto; }
-.brutal .groups { gap: 0; }
-.brutal .groups > div { padding: 0; border: 0 solid #000; border-top-width: 5px; border-radius: 0; }
-.brutal .groups .group { margin: 0; padding: 14px clamp(16px, 2.4vw, 32px); font-weight: 700; }
-@media (min-width: 800px) { .brutal .groups > div:nth-child(even) { border-left-width: 5px; } }
-.metro .groups .group { position: relative; margin: 0; padding: 0 0 12px 48px; }
+@media (max-width: 479px) { .groups > div { padding: 8px 8px 10px; } .sec.skills .note { font-size: 12px; } }
+/* Less width beside the section name */
+:is(.swiss, .deck, .album) .groups { --tile: 92px; --name: 92px; }

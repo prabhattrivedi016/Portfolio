@@ -3,9 +3,9 @@
   .scene { display: flex; flex-direction: column; justify-content: space-between; rotate: -4deg; scale: 1.08; }
   .scene p { display: flex; width: max-content; font: 400 clamp(60px, 11vw, 160px)/1.12 var(--display); white-space: pre; color: #e03307; } .scene p:nth-child(even) { color: #ff8a66; }
   .intro { padding: clamp(16px, 5vw, 64px); background: #0c0c0c; color: #fff; rotate: calc(var(--mx) * 2deg); }
-  h1 { font-size: clamp(38px, 5vw, 80px); } h2 { font-size: clamp(42px, 8.6vw, 124px); }
+  h1 { font-size: clamp(38px, 5vw, 80px); } h2 { font-size: clamp(24px, 2.8vw, 40px); }
   .work .item { background: #ffd23d; padding: 22px; } .work .item:nth-child(even) { background: #0c0c0c; color: #fff; } .work .item:nth-child(3n) { background: #ff4a1c; } .work .cover { --cover: #ff4a1c; } .work .item:nth-child(3n) .cover { --cover: #0c0c0c; }
-  .skills .item { border-color: #0c0c0c; border-width: 4px; } .skills .icon { color: #0c0c0c; } .skills .item:hover { background: #ffd23d; padding-left: 16px; }
+  .skills .item { border: 4px solid #0c0c0c; background: #fff; } .skills .item:hover { background: #ffd23d; }
   .education .item, .experience .item { border-top: 4px solid #0c0c0c; }
   .contacts .item { border: 4px solid #0c0c0c; background: #fff; } .contacts .item:hover { background: #ffd23d; }
   @media (prefers-reduced-motion: no-preference) { .scene p { animation: march calc(46s + var(--i) * 7s) linear infinite; } .scene p:nth-child(even) { animation-direction: reverse; } }

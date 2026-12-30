@@ -3,14 +3,13 @@
   .hero { background: radial-gradient(circle at var(--gx, 78%) var(--gy, 30%), #5b7dff, transparent 460px), #1f4bff; }
   .cta a:first-child { background: #fff; border-color: #fff; color: #1f4bff; }
   .cta a:hover { background: #ff6a4d; border-color: #ff6a4d; color: #0d1230; }
-  .stage { position: relative; height: clamp(330px, 46vw, 580px); perspective: 1300px; }
+  .stage { position: relative; height: clamp(330px, 40vw, 480px); perspective: 1300px; }
   .screen { position: absolute; width: 74%; left: calc(var(--i) * 13%); top: calc(var(--i) * 19%); border-radius: 18px; transform: rotateY(calc(-20deg + var(--mx) * 14deg)) rotateX(calc(10deg - var(--my) * 12deg)) translateZ(calc(var(--i) * 70px)); transition: transform 0.25s linear; }
   .screen .cover { background: #0d1230; border-radius: 18px; box-shadow: 0 34px 60px #0a1a6680; }
   .screen svg { width: 100%; margin: 0; }
   .screen:nth-child(2) { --c1: #ff6a4d; } .screen:nth-child(3) { --c1: #0d1230; }
   .chip { position: absolute; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 18px; background: #fff; color: #1f4bff; font-size: 32px; box-shadow: 0 14px 28px #0a1a6655; left: calc(4% + var(--i) * 21%); top: calc(72% - var(--i) * 17%); }
   .chip:nth-of-type(odd) { background: #ff6a4d; color: #0d1230; }
-  .work .item { background: none; padding: 0; }
   .work .item:nth-child(even) .cover { --cover: #ff6a4d; --c1: #ff6a4d; } .work .item:nth-child(3n) .cover { --cover: #0d1230; }
   .skills { background: #0d1230; color: #fff; }
   .skills .item { background: radial-gradient(circle at var(--gx, -200px) var(--gy, -200px), #2d3fa8, transparent 170px), #1a2150; color: #fff; }

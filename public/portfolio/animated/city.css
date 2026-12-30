@@ -1,7 +1,7 @@
 .city {
   --bg: #fff5ee; --ink: #2a1740; --accent: #f0533f; --on: #22102f; --extra: #ffc845; --hero-bg: #ff9d76; --hero-ink: #fff; --display: Urbanist, sans-serif; --body: Urbanist, sans-serif; --letters: rise; --reveal: up; --r: 18px; --nav: #22123a; --nav-ink: #fff;
-  font-size: 18px;
-  .hero { align-items: start; min-height: min(100vh, 940px); background: linear-gradient(#37205f, #7c3a80 38%, #e8637a 64%, #ffb27a 84%); }
+  font-size: 15px;
+  .hero { align-items: start; min-height: min(84vh, 740px); background: linear-gradient(#37205f, #7c3a80 38%, #e8637a 64%, #ffb27a 84%); }
   .moon { position: absolute; right: 14%; top: 12%; width: clamp(90px, 12vw, 170px); aspect-ratio: 1; border-radius: 50%; background: #ffe9c4; box-shadow: 0 0 70px #ffe9c488; transform: translate(calc(var(--mx) * -12px), calc(var(--my) * -12px)); }
   .skyline { position: absolute; left: -3%; bottom: 40px; width: 106% !important; height: 46% !important; fill: #a1477f; transform: translateX(calc(var(--mx) * -8px)); }
   .l1 { fill: #5f2c6d; transform: translateX(calc(var(--mx) * -18px)); } .l2 { fill: #22123a; transform: translateX(calc(var(--mx) * -32px)); }

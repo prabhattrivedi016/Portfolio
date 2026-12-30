@@ -11,18 +11,19 @@
   .cta a { border: 0; text-decoration: underline; color: #a8141b; }
   .art { max-width: none; }
   .art svg { height: clamp(220px, 40vw, 440px); border: 1px solid #111; }
-  figcaption { padding-top: 8px; font-size: 15px; }
+  figcaption { padding-top: 8px; font-size: 14px; }
   .nav ul { justify-content: center; border-block: 1px solid #111; }
   .sections { padding: 0 var(--pad); }
   .sec { padding-inline: 0; border-bottom: 1px solid #111; }
   h2 { padding-bottom: 6px; border-bottom: 3px solid #111; }
   .items { --gap: 24px 0; }
   .item { padding: 0 20px; border-left: 1px solid #aaa79d; }
-  h3 { font-size: 24px; }
+  @media (min-width: 680px) and (min-height: 560px) { .work .item { padding-block: 20px; } }
+  h3 { font-size: 19px; }
   .sub { font-style: italic; }
   .tags { gap: 0 10px; }
   .tags li { text-decoration: underline; text-decoration-color: #a8141b; text-underline-offset: 3px; }
-  .work .text::first-letter { float: left; padding: 4px 8px 0 0; font: 700 50px/0.8 "Old Standard TT", serif; color: #a8141b; }
+  .work .text::first-letter { float: left; padding: 4px 8px 0 0; font: 700 44px/0.8 "Old Standard TT", serif; color: #a8141b; }
 }
 
 .newspaper .copyright { --cp-bg: #f3f2ee; --cp-ink: #111; --cp-mark: #111; --cp-on: #f3f2ee; --cp-r: 0px; --cp-move: cp-pulse; --cp-border: 6px double #111; --cp-shadow: none; --cp-line: 1px solid #111; }

@@ -204,7 +204,7 @@ If the database can't be reached, the user is still logged out in the browser.
 
 ### The 8 hours run out
 
-- **In the browser:** [session-timer.tsx](../src/components/layout/session-timer.tsx) shows the time left and opens the login page at zero.
+- **In the browser:** [session-timer.tsx](../src/components/layout/session-timer.tsx) opens the login page when the time is up.
 - **On the server:** [instrumentation.ts](../src/instrumentation.ts) runs `closeExpiredSessions()` when the server starts and then every minute. This works even if the browser was closed.
 
 ### What is saved in `loginHistory`
@@ -248,6 +248,8 @@ All times are in UTC. India is 5 hours 30 minutes ahead.
 | [usp_SaveSkillSequence](../database/procedures/usp_SaveSkillSequence.sql) | Saves the order of all skills after drag and drop |
 | [usp_GetContact](../database/procedures/usp_GetContact.sql) | Returns one contact, or all of them |
 | [usp_SaveContact](../database/procedures/usp_SaveContact.sql) | Saves a contact: `@ContactId = 0` creates, above 0 updates |
+| [usp_GetUser](../database/procedures/usp_GetUser.sql) | Returns one user, or all of them, without the password |
+| [usp_SaveUser](../database/procedures/usp_SaveUser.sql) | Saves a user: `@UserId = 0` creates, above 0 updates. A new user gets the sidebar of the admin, without User Master |
 | [usp_GetEducation](../database/procedures/usp_GetEducation.sql) | Returns one education row, or all of them |
 | [usp_GetExperience](../database/procedures/usp_GetExperience.sql) | Returns one experience row, or all of them |
 | [usp_GetWork](../database/procedures/usp_GetWork.sql) | Returns one project, or all of them |
@@ -256,6 +258,7 @@ All times are in UTC. India is 5 hours 30 minutes ahead.
 | [usp_SaveEducation](../database/procedures/usp_SaveEducation.sql) | Saves education: `@EducationId = 0` creates, above 0 updates |
 | [usp_SaveExperience](../database/procedures/usp_SaveExperience.sql) | Saves experience: `@ExperienceId = 0` creates, above 0 updates |
 | [usp_SaveWork](../database/procedures/usp_SaveWork.sql) | Saves work: `@WorkId = 0` creates, above 0 updates |
+| [usp_GetWorkImage](../database/procedures/usp_GetWorkImage.sql) | Returns one picture of a project |
 | [usp_SaveObjective](../database/procedures/usp_SaveObjective.sql) | Saves objective: `@ObjectiveId = 0` creates, above 0 updates |
 | [usp_SaveBasicDetails](../database/procedures/usp_SaveBasicDetails.sql) | Saves details: `@BasicDetailsId = 0` creates, above 0 updates |
 | [usp_GetDashboard](../database/procedures/usp_GetDashboard.sql) | Returns the number of rows in each section and the 8 latest changes of one user |
@@ -267,7 +270,7 @@ All times are in UTC. India is 5 hours 30 minutes ahead.
 
 `NavigationMaster`, `SkillMaster`, `ContactMaster`, `EducationMaster`, `ExperienceMaster`, `WorkMaster`, `ObjectiveMaster` and `BasicDetailsMaster` have a `sequence` column: the position on the page, from 1. Saving a row at position 3 moves it there, and the save procedure numbers the other rows again, so there are no gaps or repeats. The sidebar uses the sequence of `NavigationMaster`. Skills are listed group by group: the group with the lowest skill sequence comes first.
 
-The same tables have a `userId` column: each row belongs to one user, who is the only one able to see or change it. The server takes the `userId` from the access token, never from the request body. Names, links and sequences are counted per user, so two users can both have a skill called React. `PickListMaster` is shared by everyone.
+The same tables have a `userId` column: each row belongs to one user, who is the only one able to see or change it. The server takes the `userId` from the access token, never from the request body. The admin (`adminUserId` in `config/site.ts`) can choose another user in the top bar: `getSession()` then returns that user as `userId`, so every page and save uses it, while `loginUserId` stays the admin. The choice is a cookie that is ignored for everyone else and cleared at each login. Names, links and sequences are counted per user, so two users can both have a skill called React. `PickListMaster` is shared by everyone.
 
 Every table has a `uniqueId` column. SQL Server fills it with a random id (`NEWID()`), so no two rows share one, even across tables.
 
@@ -290,7 +293,7 @@ db.request().query(`... WHERE userName = '${name}'`);
 └── DashboardShell            top bar, page frame, open/closed state
     ├── Sidebar               menu and search
     ├── UserArea              needs the session
-    │   ├── SessionTimer      time left
+    │   ├── SessionTimer      opens the login page when the time is up
     │   └── UserMenu          name and Log out
     └── the page
         └── GreetingCard      greeting, date, wallet
@@ -312,9 +315,12 @@ The home page, `/`, is the portfolio. It needs no login.
 - **Designs:** the Portfolio Design page, `/loginPortfolioDesign`, shows 40 designs: 20 animated and 20 classic. The chosen one is saved in the database and used on the home page. Until one is chosen, the home page uses `defaultDesign` in `config/portfolio.ts`.
 - **First section:** shows the contacts and the address. Contacts with a web address are buttons.
 - **Copyright section:** the last section of every design, with the initials, name, designation and current year. The shared layout is in `public/portfolio/copyright.css`; each design sets its colors, corners and movement with `--cp-` variables at the end of its own CSS file.
-- **Technical Skills section:** each group name with its skills below it, in the order set with **Change Sequence**. The shared layout is in `public/portfolio/skills.css`.
+- **Technical Skills section:** each group name with its skills below it, in the order set with **Change Sequence**. One row for each group with small tiles (icon, name, level and years); the shared layout is in `public/portfolio/skills.css`.
 - **Objective section:** three card colors that repeat. The shared layout is in `public/portfolio/objective.css`; each design sets the background with `--o-bg`, its heading with `--o-ink` and the cards with `--o1` to `--o3` and `--t1` to `--t3` (text) at the end of its own CSS file.
 - **Photo:** added on the Basic Details page. The browser cuts it to a 480 x 480 JPEG before saving. The portfolio loads it from `/api/photo`. Without a photo, a dummy icon is shown.
+- **Project images:** up to 5 for each project, added on the Work page and kept in `WorkMaster.images`. The browser makes them 1200 pixels at most before saving. The portfolio shows them one after another, 4 seconds each (`PAUSE` in `project-images.tsx`), and stops while the pointer is on them. The shared layout is in `public/portfolio/images.css`. Without images, animated designs show a drawing.
+- **Project overlay:** in every design each project slides over the one before it, which moves back and darkens (`public/portfolio/projects.css`). Phones and windows lower than 560 pixels show a plain list.
+- **Export and Schedule a meeting:** two buttons in the bottom right corner of every design (`portfolio-actions.tsx`). They do nothing yet.
 - **Hide a design:** set `isActive` to 0 in `PortfolioDesignMaster`.
 - **Design files:** the code of a design, such as `orbit`, is its name in `config/portfolio.ts`, its CSS file in `public/portfolio/animated` or `public/portfolio/classic`, and its picture in `public/portfolio/previews`.
 
@@ -336,6 +342,7 @@ The folder path becomes the URL. Folders in brackets, such as `(auth)`, only gro
 | [(dashboard)/loginNavigationPane/page.tsx](<../src/app/(dashboard)/loginNavigationPane/page.tsx>) | Navigation Pane, `/loginNavigationPane` |
 | [(dashboard)/loginTechnicalSkills/page.tsx](<../src/app/(dashboard)/loginTechnicalSkills/page.tsx>) | Technical Skills, `/loginTechnicalSkills` |
 | [(dashboard)/loginContacts/page.tsx](<../src/app/(dashboard)/loginContacts/page.tsx>) | Contacts, `/loginContacts` |
+| [(dashboard)/userMaster/page.tsx](<../src/app/(dashboard)/userMaster/page.tsx>) | User Master, `/userMaster`; only for `adminUserId` in `config/site.ts` |
 | [(dashboard)/loginEducation/page.tsx](<../src/app/(dashboard)/loginEducation/page.tsx>) | Education, `/loginEducation` |
 | [(dashboard)/loginExperience/page.tsx](<../src/app/(dashboard)/loginExperience/page.tsx>) | Experience, `/loginExperience` |
 | [(dashboard)/loginWork/page.tsx](<../src/app/(dashboard)/loginWork/page.tsx>) | Work, `/loginWork` |
@@ -348,6 +355,7 @@ The folder path becomes the URL. Folders in brackets, such as `(auth)`, only gro
 | [api/skills/route.ts](../src/app/api/skills/route.ts) | `POST /api/skills` |
 | [api/skills/sequence/route.ts](../src/app/api/skills/sequence/route.ts) | `POST /api/skills/sequence` |
 | [api/contacts/route.ts](../src/app/api/contacts/route.ts) | `POST /api/contacts` |
+| [api/users/route.ts](../src/app/api/users/route.ts) | `POST /api/users` |
 | [api/education/route.ts](../src/app/api/education/route.ts) | `POST /api/education` |
 | [api/experience/route.ts](../src/app/api/experience/route.ts) | `POST /api/experience` |
 | [api/work/route.ts](../src/app/api/work/route.ts) | `POST /api/work` |
@@ -356,6 +364,7 @@ The folder path becomes the URL. Folders in brackets, such as `(auth)`, only gro
 | [api/navigation/sequence/route.ts](../src/app/api/navigation/sequence/route.ts) | `POST /api/navigation/sequence` |
 | [api/portfolio-design/route.ts](../src/app/api/portfolio-design/route.ts) | `POST /api/portfolio-design` |
 | [api/photo/route.ts](../src/app/api/photo/route.ts) | `GET /api/photo`: the photo on the public portfolio |
+| [api/work-image/route.ts](../src/app/api/work-image/route.ts) | `GET /api/work-image`: one picture of a project |
 | [(dashboard)/loginPortfolioDesign/page.tsx](<../src/app/(dashboard)/loginPortfolioDesign/page.tsx>) | Portfolio Design, `/loginPortfolioDesign` |
 | [loading.tsx](../src/app/loading.tsx) | Spinner for any page without its own loading view |
 | [(portfolio)/loading.tsx](<../src/app/(portfolio)/loading.tsx>) | Shimmer shaped like the portfolio, for the home page and design previews |
@@ -368,6 +377,7 @@ The folder path becomes the URL. Folders in brackets, such as `(auth)`, only gro
 | --- | --- |
 | [forms/login-form.tsx](../src/components/forms/login-form.tsx) | Login form, error messages, show/hide password |
 | [forms/contact-form.tsx](../src/components/forms/contact-form.tsx) | Create and update form for Contacts |
+| [forms/user-form.tsx](../src/components/forms/user-form.tsx) | Create and update form for User Master |
 | [forms/education-form.tsx](../src/components/forms/education-form.tsx) | Create and update form for Education |
 | [forms/experience-form.tsx](../src/components/forms/experience-form.tsx) | Create and update form for Experience |
 | [forms/work-form.tsx](../src/components/forms/work-form.tsx) | Create and update form for Work |
@@ -379,11 +389,13 @@ The folder path becomes the URL. Folders in brackets, such as `(auth)`, only gro
 | [layout/page-header.tsx](../src/components/layout/page-header.tsx) | Page title, breadcrumb and optional search; use it at the top of every dashboard page |
 | [layout/sidebar.tsx](../src/components/layout/sidebar.tsx) | Menu search and links: the fixed ones from `config/navigation.ts`, then the active sub-menus from `NavigationMaster` |
 | [layout/user-area.tsx](../src/components/layout/user-area.tsx) | Right side of the top bar |
-| [layout/session-timer.tsx](../src/components/layout/session-timer.tsx) | Login time left |
+| [layout/session-timer.tsx](../src/components/layout/session-timer.tsx) | Opens the login page when the login time runs out |
 | [layout/user-menu.tsx](../src/components/layout/user-menu.tsx) | User name and Log out |
+| [layout/user-select.tsx](../src/components/layout/user-select.tsx) | User list in the top bar, only for the admin |
 | [sections/greeting-card.tsx](../src/components/sections/greeting-card.tsx) | Greeting card on the dashboard |
 | [sections/dashboard-summary.tsx](../src/components/sections/dashboard-summary.tsx) | Section cards and latest changes on the dashboard |
 | [sections/contact-manager.tsx](../src/components/sections/contact-manager.tsx) | Contacts page: type buttons, table and drawer |
+| [sections/user-manager.tsx](../src/components/sections/user-manager.tsx) | User Master page: table and drawer |
 | [sections/education-manager.tsx](../src/components/sections/education-manager.tsx) | Education page: table and drawer |
 | [sections/experience-manager.tsx](../src/components/sections/experience-manager.tsx) | Experience page: table and drawer |
 | [sections/work-manager.tsx](../src/components/sections/work-manager.tsx) | Work page: table and drawer |
@@ -395,6 +407,7 @@ The folder path becomes the URL. Folders in brackets, such as `(auth)`, only gro
 | [sections/portfolio-design-manager.tsx](../src/components/sections/portfolio-design-manager.tsx) | Portfolio Design page: cards to preview and choose a design |
 | [ui/sequence-list.tsx](../src/components/ui/sequence-list.tsx) | Rows to drag, or move with arrow buttons, into a new order; used by **Change Sequence** on Navigation Pane and Technical Skills |
 | [ui/photo-field.tsx](../src/components/ui/photo-field.tsx) | Add, change or remove a photo in a form |
+| [ui/images-field.tsx](../src/components/ui/images-field.tsx) | Add or remove the pictures of a project |
 | [ui/user-photo.tsx](../src/components/ui/user-photo.tsx) | Square photo, or a dummy icon |
 | [skeletons/](../src/components/skeletons) | Shimmer placeholder for each page, shown while its data loads |
 | [ui/sequence-field.tsx](../src/components/ui/sequence-field.tsx) | Sequence number in every form |
@@ -426,6 +439,7 @@ The folder path becomes the URL. Folders in brackets, such as `(auth)`, only gro
 | [services/navigation-service.ts](../src/services/navigation-service.ts) | Loads and saves sub-menus |
 | [services/dashboard-service.ts](../src/services/dashboard-service.ts) | Loads the dashboard numbers and latest changes |
 | [services/contact-service.ts](../src/services/contact-service.ts) | Loads and saves contacts |
+| [services/user-service.ts](../src/services/user-service.ts) | Loads and saves users |
 | [services/education-service.ts](../src/services/education-service.ts) | Loads and saves education |
 | [services/experience-service.ts](../src/services/experience-service.ts) | Loads and saves experience |
 | [config/portfolio.ts](../src/config/portfolio.ts) | Whose portfolio is shown, the designs and the default one |
@@ -447,6 +461,7 @@ The folder path becomes the URL. Folders in brackets, such as `(auth)`, only gro
 | [validation/login-schema.ts](../src/validation/login-schema.ts) | Login form rules and messages |
 | [validation/sequence.ts](../src/validation/sequence.ts) | Rule for the sequence number |
 | [validation/contact-schema.ts](../src/validation/contact-schema.ts) | Contact form rules and messages |
+| [validation/user-schema.ts](../src/validation/user-schema.ts) | User form rules and messages |
 | [validation/education-schema.ts](../src/validation/education-schema.ts) | Education form rules and messages |
 | [validation/experience-schema.ts](../src/validation/experience-schema.ts) | Experience form rules and messages |
 | [validation/work-schema.ts](../src/validation/work-schema.ts) | Work form rules and messages |
@@ -659,6 +674,14 @@ Works the same way, for contacts. `typeId` is a `pickListId` from the `contactTy
 { "id": 0, "typeId": 20, "value": "me@example.com", "active": true, "sequence": 1 }
 ```
 
+### `POST /api/users`
+
+Works the same way, for users, but without `sequence`, and only for the admin; others get `403`. A new user needs a `password`; leave it out, or empty, to keep the password of an existing one.
+
+```json
+{ "id": 0, "username": "asha", "password": "your-password", "firstName": "Asha", "middleName": "", "lastName": "", "gender": "Female", "dateOfBirth": null, "contact": "", "email": "", "address": "", "github": "", "linkedIn": "", "active": true }
+```
+
 ### `POST /api/education`
 
 Works the same way, for education. `endYear` is `null` while still studying.
@@ -677,10 +700,10 @@ Works the same way, for work experience. Months look like `2024-06`, and `endMon
 
 ### `POST /api/work`
 
-Works the same way, for projects. Links are optional and start with `http://` or `https://`.
+Works the same way, for projects. Links are optional and start with `http://` or `https://`. `images` holds 5 at most: the address of a saved picture to keep it, or a new one as a JPEG data URL.
 
 ```json
-{ "id": 0, "projectName": "Portfolio website", "role": "Full-stack developer", "technologies": "React, SQL Server", "liveUrl": "https://example.com", "codeUrl": "", "description": "", "active": true, "sequence": 1 }
+{ "id": 0, "projectName": "Portfolio website", "role": "Full-stack developer", "technologies": "React, SQL Server", "liveUrl": "https://example.com", "codeUrl": "", "description": "", "images": [], "active": true, "sequence": 1 }
 ```
 
 ### `POST /api/objective`

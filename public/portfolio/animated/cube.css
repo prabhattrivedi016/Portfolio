@@ -1,6 +1,6 @@
 .cube {
   --bg: #fff; --ink: #101010; --accent: #e8175d; --extra: #12b5cb; --card: #f3f3f3; --hero-bg: #12b5cb; --hero-ink: #071e22; --display: Unbounded, sans-serif; --body: Onest, sans-serif; --letters: turn; --reveal: swing; --r: 8px;
-  h1 { font-size: clamp(36px, 4vw, 64px); } h2 { font-size: clamp(30px, 4.6vw, 62px); } h3 { font-weight: 500; }
+  h1 { font-size: clamp(36px, 4vw, 64px); } h2 { font-size: clamp(22px, 2.2vw, 31px); } h3 { font-weight: 500; }
   .room { container-type: inline-size; position: relative; height: clamp(320px, 44vw, 560px); perspective: 1100px; display: grid; place-items: center; }
   .room::after { content: ""; position: absolute; bottom: 3%; left: 24%; width: 52%; height: 9%; border-radius: 50%; background: radial-gradient(#07404a99, transparent 68%); }
   .tilt { --s: min(46cqw, 270px); width: var(--s); height: var(--s); transform-style: preserve-3d; transform: rotateX(calc(-24deg - var(--my) * 24deg)) rotateY(calc(var(--mx) * 40deg)); transition: transform 0.2s linear; }
