@@ -1,6 +1,9 @@
 /** User whose details the public site shows (UserMaster.userId). */
 export const portfolioUserId = 1;
 
+/** Raise after every change in public/portfolio/*.css, so browsers never keep an old copy. */
+export const stylesVersion = 9;
+
 /*
  * The keys below are the codes in dbo.PortfolioDesignMaster. The design on the home page
  * is chosen in the admin panel, on Portfolio Design.
@@ -8,88 +11,88 @@ export const portfolioUserId = 1;
 
 /**
  * Styles in public/portfolio/animated/<code>.css, moving scene in scene.tsx.
- * `layout` holds classes from animated/base.css: hero, work, skills and timeline.
+ * `layout` holds classes from animated/base.css: hero, work and timeline.
  */
 const animatedDesigns = {
   showcase: {
     fonts: "Manrope:wght@400;600;800",
-    layout: "h-split w-rows s-tiles t-line",
+    layout: "h-split w-rows t-line",
   },
   orbit: {
     fonts: "Space+Grotesk:wght@400;600;700",
-    layout: "h-split w-stack s-pills t-line",
+    layout: "h-split t-line",
   },
   cube: {
     fonts: "Unbounded:wght@500;800&family=Onest:wght@400;600",
-    layout: "h-split w-bento s-tiles t-cards",
+    layout: "h-split t-cards",
   },
   coast: {
     fonts: "Fraunces:opsz,wght@9..144,600&family=Karla:wght@400;700",
-    layout: "h-full w-rows s-pills t-split",
+    layout: "h-full w-rows t-split",
   },
   network: {
     fonts: "Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;600",
-    layout: "h-full w-grid s-list t-line",
+    layout: "h-full t-line",
   },
   spotlight: {
     fonts: "Anton&family=Instrument+Sans:wght@400;600",
-    layout: "h-center w-stack s-list t-split",
+    layout: "h-center t-split",
   },
   city: {
     fonts: "Urbanist:wght@400;600;800",
-    layout: "h-full w-scroll s-tiles t-cards",
+    layout: "h-full w-scroll t-cards",
   },
   isometric: {
     fonts: "Rubik:wght@400;600;800",
-    layout: "h-split w-grid s-hex t-line",
+    layout: "h-split t-line",
   },
   liquid: {
     fonts: "Gabarito:wght@400;600;800",
-    layout: "h-split w-rows s-pills t-cards",
+    layout: "h-split w-rows t-cards",
   },
   kinetic: {
     fonts: "Dela+Gothic+One&family=Schibsted+Grotesk:wght@400;700",
-    layout: "h-center w-stack s-list t-split",
+    layout: "h-center t-split",
   },
   glass: {
     fonts: "Albert+Sans:wght@400;600;800",
-    layout: "h-split w-bento s-tiles t-cards",
+    layout: "h-split t-cards",
   },
   arcade: {
     fonts: "Silkscreen:wght@400;700&family=Pixelify+Sans:wght@400;600",
-    layout: "h-full w-grid s-tiles t-cards",
+    layout: "h-full t-cards",
   },
   papercut: {
     fonts: "Baloo+2:wght@500;800&family=Mulish:wght@400;700",
-    layout: "h-full w-scroll s-hex t-split",
+    layout: "h-full w-scroll t-split",
   },
   machine: {
     fonts: "Big+Shoulders:wght@700;900&family=Barlow:wght@400;600",
-    layout: "h-split w-grid s-tiles t-line",
+    layout: "h-split t-line",
   },
   neon: {
     fonts: "Tilt+Neon&family=Quicksand:wght@500;700",
-    layout: "h-center w-bento s-pills t-cards",
+    layout: "h-center t-cards",
   },
   circuit: {
     fonts: "Chakra+Petch:wght@400;600;700",
-    layout: "h-split w-grid s-hex t-line",
+    layout: "h-split t-line",
   },
   launch: {
     fonts: "Lilita+One&family=Lexend:wght@400;600",
-    layout: "h-split w-rows s-tiles t-line",
+    layout: "h-split w-rows t-line",
   },
   deepsea: {
     fonts: "Comfortaa:wght@700&family=Nunito:wght@400;700",
-    layout: "h-full w-bento s-pills t-cards",
+    layout: "h-full t-cards",
   },
   flip: {
     fonts: "Oswald:wght@500;700&family=Work+Sans:wght@400;600",
-    layout: "h-center w-stack s-list t-split",
+    layout: "h-center t-split",
   },
   spring: {
     fonts: "Bagel+Fat+One&family=Hanken+Grotesk:wght@400;700",
-    layout: "h-full w-scroll s-tiles t-line",
+    layout: "h-full w-scroll t-line",
   },
 } satisfies Record<string, { fonts: string; layout: string }>;
 

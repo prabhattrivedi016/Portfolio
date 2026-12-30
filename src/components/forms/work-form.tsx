@@ -4,6 +4,7 @@ import { useState, useTransition, type SubmitEvent } from "react";
 import { z } from "zod";
 import Button from "@/components/ui/button";
 import InputField from "@/components/ui/input-field";
+import { ImagesField } from "@/components/ui/images-field";
 import { SequenceField } from "@/components/ui/sequence-field";
 import type { Work } from "@/types/work";
 import {
@@ -34,9 +35,11 @@ export function WorkForm({
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    const result = workSchema.safeParse(
-      Object.fromEntries(new FormData(event.currentTarget)),
-    );
+    const data = new FormData(event.currentTarget);
+    const result = workSchema.safeParse({
+      ...Object.fromEntries(data),
+      images: JSON.parse(String(data.get("images"))),
+    });
     setErrors(result.success ? {} : z.flattenError(result.error).fieldErrors);
     setFormError(undefined);
     if (!result.success) return;
@@ -135,6 +138,12 @@ export function WorkForm({
           placeholder="What does it do?"
         />
       </InputField>
+
+      <ImagesField
+        name="images"
+        defaultValue={project?.images}
+        error={errors.images?.[0]}
+      />
 
       <SequenceField
         id="work-sequence"

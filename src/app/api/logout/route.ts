@@ -5,7 +5,7 @@ export async function POST() {
   const session = await getSession();
   if (session) {
     try {
-      await logoutUser(session.userId, session.sessionId);
+      await logoutUser(session.loginUserId, session.sessionId);
     } catch (error) {
       // Still log out in the browser if the database is unavailable.
       console.error("Saving the logout failed:", error);

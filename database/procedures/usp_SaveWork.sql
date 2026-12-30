@@ -10,7 +10,9 @@ CREATE OR ALTER PROCEDURE dbo.usp_SaveWork
     @IsActive BIT,
     @Sequence INT, -- position in the list; the other rows move to make room
     @UserId INT, -- owner of the row; other users can't change it
-    @UserName VARCHAR(50)
+    @UserName VARCHAR(50),
+    -- [{"id":"..."}] keeps a saved picture, [{"id":"...","data":"..."}] adds one; NULL keeps them all
+    @Images NVARCHAR(MAX) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -25,17 +27,38 @@ BEGIN
         RETURN;
     END;
 
+    IF (SELECT COUNT(*) FROM OPENJSON(@Images)) > 5
+    BEGIN
+        SELECT 0 AS Success, 'A project can have 5 images' AS Message;
+        RETURN;
+    END;
+
     DECLARE @OldSequence INT =
         (SELECT sequence FROM dbo.WorkMaster WHERE workId = @WorkId AND userId = @UserId);
 
     BEGIN TRANSACTION;
 
+    IF @Images IS NOT NULL
+    BEGIN
+        DECLARE @OldImages VARCHAR(MAX) =
+            ISNULL((SELECT images FROM dbo.WorkMaster WITH (UPDLOCK) WHERE workId = @WorkId AND userId = @UserId), '[]');
+
+        SET @Images = ISNULL(
+            (SELECT n.id, ISNULL(n.data, o.data) AS data
+             FROM OPENJSON(@Images) j
+             CROSS APPLY OPENJSON(j.value) WITH (id VARCHAR(12), data VARCHAR(MAX)) n
+             LEFT JOIN OPENJSON(@OldImages) WITH (id VARCHAR(12), data VARCHAR(MAX)) o ON o.id = n.id
+             WHERE ISNULL(n.data, o.data) IS NOT NULL
+             ORDER BY CONVERT(INT, j.[key])
+             FOR JSON PATH), '[]');
+    END;
+
     IF @WorkId = 0
     BEGIN
         INSERT INTO dbo.WorkMaster
-            (projectName, role, technologies, liveUrl, codeUrl, description, isActive, sequence, userId, createdBy)
+            (projectName, role, technologies, liveUrl, codeUrl, description, images, isActive, sequence, userId, createdBy)
         VALUES
-            (@ProjectName, @Role, @Technologies, @LiveUrl, @CodeUrl, @Description, @IsActive, @Sequence, @UserId, @UserName);
+            (@ProjectName, @Role, @Technologies, @LiveUrl, @CodeUrl, @Description, ISNULL(@Images, '[]'), @IsActive, @Sequence, @UserId, @UserName);
 
         SET @WorkId = SCOPE_IDENTITY();
         SET @Message = 'Project created';
@@ -49,6 +72,7 @@ BEGIN
             liveUrl = @LiveUrl,
             codeUrl = @CodeUrl,
             description = @Description,
+            images = ISNULL(@Images, images),
             isActive = @IsActive,
             sequence = @Sequence,
             lastModifiedBy = @UserName,

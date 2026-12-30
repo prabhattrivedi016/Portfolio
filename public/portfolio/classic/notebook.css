@@ -1,13 +1,13 @@
 .notebook {
   --bg: #fff; --ink: #1f3fa8; --rule: 32px;
-  font-family: Kalam, cursive; font-size: 18px; line-height: var(--rule);
+  font-family: Kalam, cursive; font-size: 16px; line-height: var(--rule);
   background: linear-gradient(90deg, transparent 0 max(3vw, 10px), #f08a9b max(3vw, 10px) calc(max(3vw, 10px) + 2px), transparent 0), repeating-linear-gradient(#0000 0 31px, #b7d3ee 31px 32px), #fff;
-  --pad: max(clamp(26px, 7vw, 100px), calc((100% - 1160px) / 2));
+  --pad: max(clamp(24px, 5vw, 72px), calc((100% - 1320px) / 2));
   h1, h2 { font-family: Caveat, cursive; font-weight: 700; }
   h1 { font-size: clamp(48px, 8vw, 90px); }
-  h2 { width: fit-content; padding-right: 20px; font-size: 42px; line-height: 1.1; color: #d2234a; background: linear-gradient(#d2234a, #d2234a) 0 100% / 100% 3px no-repeat; border-radius: 0 0 40px 3px; }
-  h3 { font-size: 22px; font-weight: 700; line-height: var(--rule); }
-  .role, .when, .note, .tags { font-size: 17px; line-height: var(--rule); }
+  h2 { width: fit-content; padding-right: 20px; font-size: 30px; line-height: 1.1; color: #d2234a; background: linear-gradient(#d2234a, #d2234a) 0 100% / 100% 3px no-repeat; border-radius: 0 0 40px 3px; }
+  h3 { font-size: 19px; font-weight: 700; line-height: var(--rule); }
+  .role, .when, .note, .tags { font-size: 16px; line-height: var(--rule); }
   .cta a { border-radius: 20px 6px 24px 8px; background: #fff; }
   .items { --gap: 32px; }
   .item { gap: 0; }

@@ -40,7 +40,7 @@ export async function getSidebarLinks(): Promise<SidebarLink[]> {
   const session = await getSession();
   if (!session) return [];
   try {
-    const items = await getNavigation(session.userId);
+    const items = await getNavigation(session.loginUserId);
     return items
       .filter((item) => item.active)
       .map(({ id, title, url }) => ({

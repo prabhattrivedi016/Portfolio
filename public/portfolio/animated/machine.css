@@ -1,6 +1,6 @@
 .machine {
   --bg: #f4f4f1; --ink: #16181b; --accent: #ffc400; --on: #16181b; --extra: #e5482d; --hero-bg: #ffc400; --display: "Big Shoulders", "Big Shoulders Display", sans-serif; --body: Barlow, sans-serif; --bold: 900; --letters: turn; --reveal: slide; --r: 10px;
-  h1 { font-size: clamp(54px, 5.8vw, 96px); line-height: 0.86; } h2 { font-size: clamp(48px, 8vw, 116px); line-height: 0.9; } h3 { font-size: clamp(25px, 2.5vw, 34px); font-weight: 700; }
+  h1 { font-size: clamp(54px, 5.8vw, 96px); line-height: 0.86; } h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1; } h3 { font-size: clamp(18px, 1.5vw, 21px); font-weight: 700; }
   .cta a:first-child { background: #16181b; border-color: #16181b; color: #ffc400; }
   .works svg { overflow: visible; } .works > svg { width: 100%; }
   .gear path { fill: #16181b; } .g1 path { fill: #e5482d; } .g2 path { fill: #fff; } .hub { fill: #3a3f45; } .g1 .hub { fill: #b83019; } .g2 .hub { fill: #d5d7d9; } .hole { fill: #ffc400; } .pin { fill: #f4f4f1; }

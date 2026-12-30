@@ -11,6 +11,8 @@
   .sections { display: flex; gap: 16px; padding: 28px var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); align-items: stretch; }
   .sec { flex: 0 0 min(88%, 1080px); scroll-snap-align: center; padding: clamp(20px, 4vw, 48px); border-radius: 20px; background: #fff; }
   .sec:nth-child(4n + 2) { background: #c7e8ff; } .sec:nth-child(4n + 3) { background: #ffe58a; } .sec:nth-child(4n) { background: #1d1638; color: #fff; }
+  /* Slides move sideways, so the projects scroll inside their own slide */
+  @media (min-width: 680px) and (min-height: 560px) { .work { --stack-view: 440px; --stack-top: 0px; --stack-row: minmax(390px, auto); } .work .items { max-height: 440px; overflow-y: auto; } }
   .items { --gap: 24px 28px; }
   .item { padding-top: 12px; border-top: 2px solid currentColor; }
   .objective, .education { --cols: 1; }

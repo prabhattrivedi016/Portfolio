@@ -84,10 +84,15 @@ export function useRecordManager<T extends SavedRecord, Values extends object>(
     setMessage(message);
   }
 
-  /** Saves a change to one record, such as a switch in the table. */
+  /**
+   * Saves a change to one record, such as a switch in the table. Returns an error message,
+   * or undefined once saved.
+   */
   async function saveChange(item: T & Values, change: Partial<T & Values>) {
     const result = await save({ ...item, ...change });
-    setError(result.items ? "" : result.message);
+    const failed = result.items ? "" : result.message;
+    setError(failed);
+    return failed || undefined;
   }
 
   const toggleActive = (item: T & Values) =>

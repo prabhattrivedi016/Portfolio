@@ -1,8 +1,8 @@
 .terminal {
   --bg: #300a24; --ink: #f6eef3; color-scheme: dark;
-  font-family: "JetBrains Mono", monospace; font-size: 15px;
+  font-family: "JetBrains Mono", monospace; font-size: 14px;
   h1 { font-size: clamp(30px, 4.6vw, 50px); }
-  h2 { font-size: 22px; }
+  h2 { font-size: 20px; }
   h2::before { content: "$ cat "; color: #ff9d73; }
   h3::before { content: "> "; color: #ff9d73; }
   .screen { padding-bottom: 14px; border-radius: 10px; overflow: hidden; background: #1c0515; box-shadow: 0 24px 50px #0008; }

@@ -2,6 +2,7 @@ import "server-only";
 import { jwtVerify, SignJWT } from "jose";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { adminUserId, DATA_USER_COOKIE } from "@/config/site";
 import type { SessionUser } from "@/types/auth";
 
 const COOKIE = "session";
@@ -21,7 +22,9 @@ export async function createSession(user: SessionUser) {
     .setExpirationTime(expiresAt)
     .sign(getKey());
 
-  (await cookies()).set(COOKIE, accessToken, {
+  const store = await cookies();
+  store.delete(DATA_USER_COOKIE); // every login starts with the own data
+  store.set(COOKIE, accessToken, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
@@ -35,6 +38,9 @@ export async function createSession(user: SessionUser) {
 /**
  * Returns the userId, username, sessionId and expiry time (seconds since 1970) from the
  * access token, or null if it is missing, invalid or expired. Reads the Authorization header, then the cookie.
+ *
+ * `userId` is the user whose data is shown and saved: the one the admin chose in the top
+ * bar, for others always their own. `loginUserId` is who is logged in; use it for permissions.
  */
 export async function getSession() {
   const authorization = (await headers()).get("authorization");
@@ -50,7 +56,15 @@ export async function getSession() {
     });
     const { userId, username, sessionId, exp: expiresAt } = payload;
     if (!sessionId) return null; // token from before sessionId was added
-    return { userId, username, sessionId, expiresAt };
+    const chosenId =
+      userId === adminUserId && Number((await cookies()).get(DATA_USER_COOKIE)?.value);
+    return {
+      userId: chosenId || userId,
+      loginUserId: userId,
+      username,
+      sessionId,
+      expiresAt,
+    };
   } catch {
     return null;
   }

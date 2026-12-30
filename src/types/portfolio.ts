@@ -18,6 +18,8 @@ export interface PortfolioItem {
   note?: string;
   text?: string;
   tags?: string[];
+  /** Addresses of pictures that change in a loop */
+  images?: string[];
   links?: PortfolioLink[];
 }
 

@@ -6,8 +6,9 @@ import { Copyright } from "@/components/portfolio/copyright";
 import { IntroContacts } from "@/components/portfolio/intro-contacts";
 import { ItemList } from "@/components/portfolio/item-list";
 import { Scene } from "@/components/portfolio/scene";
+import { ProjectImages } from "@/components/portfolio/project-images";
 import { UserPhoto } from "@/components/ui/user-photo";
-import { designs, type AnimatedDesignId } from "@/config/portfolio";
+import { designs, stylesVersion, type AnimatedDesignId } from "@/config/portfolio";
 import type { SectionKey } from "@/config/sections";
 import type { Portfolio, PortfolioItem } from "@/types/portfolio";
 
@@ -38,7 +39,12 @@ function Name({ name }: { name: string }) {
 function Item({ item, index, section }: { item: PortfolioItem; index: number; section: string }) {
   return (
     <li className="item" style={position(index)}>
-      {section === "work" && <Cover title={item.title} />}
+      {section === "work" &&
+        (item.images?.length ? (
+          <ProjectImages images={item.images} title={item.title} />
+        ) : (
+          <Cover title={item.title} />
+        ))}
       {(section === "skills" || section === "contacts") && (
         <span className="icon">
           <TopicIcon name={item.title} group={item.group} />
@@ -92,9 +98,16 @@ export function AnimatedPage({ data, design }: { data: Portfolio; design: Animat
         "/portfolio/copyright.css",
         "/portfolio/objective.css",
         "/portfolio/skills.css",
+        "/portfolio/images.css",
+        "/portfolio/projects.css",
         `/portfolio/animated/${design}.css`,
       ].map((href) => (
-        <link key={href} rel="stylesheet" href={href} precedence="default" />
+        <link
+          key={href}
+          rel="stylesheet"
+          href={href.startsWith("/") ? `${href}?v=${stylesVersion}` : href}
+          precedence="default"
+        />
       ))}
 
       <header className="hero">
